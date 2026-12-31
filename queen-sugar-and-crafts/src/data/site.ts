@@ -64,8 +64,11 @@ export const siteConfig = {
     controllerName: "Queen Sugar and Crafts",
     contactEmail: "info@your-domain.com",
     postalAddress: "12 Example Street, Your Town, AB1 2CD",
-    /** How long order and enquiry details are kept after your last contact with a customer. */
-    retention: "12 months",
+    /**
+     * How long inquiry emails are kept before you delete them, once the inquiry is dealt with.
+     * Records you must keep by law (such as invoices and payments) are covered separately in the notice.
+     */
+    retention: "one month",
     lastUpdated: "1 January 2027",
   },
   hours: [

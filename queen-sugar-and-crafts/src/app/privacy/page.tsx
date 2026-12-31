@@ -79,7 +79,10 @@ export default function PrivacyPage() {
             <strong>To keep the website secure and prevent spam.</strong> Legal basis: our legitimate interests.
           </li>
         </ul>
-        <p>We do not sell your information. We do not use it for marketing unless you separately ask us to.</p>
+        <p>
+          We do not sell your information, we do not build a customer database, and we do not use your details for
+          marketing.
+        </p>
 
         <H>4. Who we share your information with</H>
         <ul>
@@ -107,9 +110,15 @@ export default function PrivacyPage() {
 
         <H>6. How long we keep your information</H>
         <p>
-          We keep inquiry and order details for as long as we need them to deal with your inquiry or order, and
-          then for up to {legal.retention} after our last contact with you. We keep financial records for as long
-          as the law requires. After that we delete or anonymise your information.
+          This website does not store your details in a database or build a customer list. When you send an
+          inquiry or message, it reaches us as an email (through Formspree) or as a WhatsApp message. We use it
+          only to deal with your inquiry or order, and we delete it from our email, our Formspree account and our
+          WhatsApp chats within {legal.retention} after we have finished dealing with it.
+        </p>
+        <p>
+          The exceptions are records we must keep by law, such as invoices and payment records for an order you
+          place, which we keep for the period the law requires. Copies held by Formspree or WhatsApp may remain
+          for a short time under their own policies until deleted.
         </p>
 
         <H>7. Your rights</H>
