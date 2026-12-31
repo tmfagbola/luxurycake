@@ -51,7 +51,7 @@ export function Craftsmanship() {
         </div>
 
         <figure className="lg:col-span-6">
-          <MediaFrame aspect="aspect-[4/5] sm:aspect-[5/6]">
+          <MediaFrame aspect="aspect-[3/4] lg:aspect-[9/13]">
             {hasVideo ? (
               <AmbientVideo
                 poster={craft.video.poster}

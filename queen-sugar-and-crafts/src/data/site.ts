@@ -40,13 +40,12 @@ export const siteConfig = {
     ] as const,
     quote: "Every cake is a small piece of art you can eat.",
     video: {
-      poster: "/images/cakes/gold-fan-marble.jpeg",
-      /** Add your process video to /public/videos/ and set this to "/videos/process.mp4". */
-      videoSrc: undefined as string | undefined,
+      poster: "/images/cakes/cake-video-poster.jpg",
+      videoSrc: "/videos/cake-showcase.mp4" as string | undefined,
       embedUrl: undefined as string | undefined,
-      caption: "Watch a cake come together in our studio.",
+      caption: "A tray cake with ruffled white fondant, purple flowers and gold pearls.",
       stillCaption: "Every line, edge and flourish is finished by hand.",
-      alt: "A tall cake with marbled blush fondant, gold edging and a gold fan topper",
+      alt: "A long tray cake with ruffled white fondant, purple flowers, gold pearls and gold candles",
     },
   },
   band: {
