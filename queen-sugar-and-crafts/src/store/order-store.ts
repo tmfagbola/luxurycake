@@ -7,8 +7,9 @@ import {
   type InquiryDraft,
 } from "@/lib/schemas";
 
-/** 0 to 3 are the form steps, 4 is the review screen. */
-export type OrderStep = 0 | 1 | 2 | 3 | 4;
+/** 0 to 4 are the form steps, 5 is the review screen. */
+export type OrderStep = 0 | 1 | 2 | 3 | 4 | 5;
+export const REVIEW_STEP = 5 as const;
 export type SubmitStatus = "idle" | "success";
 
 interface OrderState {

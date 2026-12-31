@@ -17,10 +17,10 @@ interface CatalogItemBase {
   /** One or two sentences. */
   description: string;
   category: CategoryId;
-  /** Starting price in GBP. */
-  startingPrice: number;
-  /** For example "Serves 30-40" or "Set of 12". */
-  servings: string;
+  /** Starting price in GBP. Leave out to show "Price on request". */
+  startingPrice?: number;
+  /** For example "Serves 30-40" or "Set of 12". Optional. */
+  servings?: string;
   /** Accessible description of the photo or video. */
   alt: string;
   /** Reserves space in the masonry grid to avoid layout shift. */

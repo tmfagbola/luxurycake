@@ -13,8 +13,9 @@ interface OrderSummaryProps {
 const SECTIONS: { title: string; step: OrderStep; labels: string[] }[] = [
   { title: "Occasion", step: 0, labels: ["Occasion", "Date"] },
   { title: "Cake", step: 1, labels: ["Size", "Sponge", "Filling", "Finish"] },
-  { title: "Inspiration", step: 2, labels: ["Reference design", "Reference links", "Notes"] },
-  { title: "Delivery & contact", step: 3, labels: ["Delivery or pickup", "Name", "Email", "Phone", "Preferred contact"] },
+  { title: "Cake details", step: 2, labels: ["Message on cake", "Allergies / dietary", "Budget"] },
+  { title: "Inspiration", step: 3, labels: ["Reference design", "Reference links", "Notes"] },
+  { title: "Delivery & contact", step: 4, labels: ["Delivery or pickup", "Name", "Email", "Phone", "Preferred contact"] },
 ];
 
 export function OrderSummary({ order, onEdit }: OrderSummaryProps) {
@@ -40,7 +41,7 @@ export function OrderSummary({ order, onEdit }: OrderSummaryProps) {
                 <Pencil className="h-3.5 w-3.5" aria-hidden /> Edit<span className="sr-only"> {section.title}</span>
               </button>
             </div>
-            {section.step === 2 && thumb && item ? (
+            {section.step === 3 && thumb && item ? (
               <div className="mt-3 flex items-center gap-3">
                 <Image src={thumb} alt={item.alt} width={64} height={64} className="h-16 w-16 rounded-lg object-cover" />
                 <p className="text-sm font-medium">{lines.get("Reference design")}</p>
@@ -48,9 +49,9 @@ export function OrderSummary({ order, onEdit }: OrderSummaryProps) {
             ) : null}
             <dl className="mt-3 space-y-2 text-sm">
               {rows
-                .filter((l) => !(section.step === 2 && l === "Reference design" && thumb))
+                .filter((l) => !(section.step === 3 && l === "Reference design" && thumb))
                 .map((l) => (
-                  <div key={l} className="grid grid-cols-[8.5rem_1fr] gap-3">
+                  <div key={l} className="grid grid-cols-[9rem_1fr] gap-3">
                     <dt className="text-foreground/70">{l}</dt>
                     <dd className="break-words">{lines.get(l)}</dd>
                   </div>

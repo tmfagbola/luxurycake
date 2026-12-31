@@ -21,6 +21,8 @@ interface AmbientVideoProps {
   /** Show pause/play and mute buttons. */
   showControls?: boolean;
   sizes?: string;
+  /** CSS object-position for the poster, for example "50% 20%". */
+  posterPosition?: string;
   className?: string;
 }
 
@@ -38,6 +40,7 @@ export function AmbientVideo({
   lazy = false,
   showControls = true,
   sizes = "100vw",
+  posterPosition = "center",
   className,
 }: AmbientVideoProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -88,6 +91,7 @@ export function AmbientVideo({
         sizes={sizes}
         priority={priority}
         quality={85}
+        style={{ objectPosition: posterPosition }}
         className="object-cover"
       />
 

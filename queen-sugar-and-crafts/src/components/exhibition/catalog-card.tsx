@@ -7,7 +7,7 @@ import { Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { categories } from "@/data/catalog";
 import { useHoverCapable } from "@/hooks/use-reduced-motion";
-import { formatPrice } from "@/lib/format";
+import { priceLine } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { CardAspect, CatalogItem } from "@/types/catalog";
 
@@ -102,8 +102,7 @@ export function CatalogCard({ item, index, onOpen, onInquire }: CatalogCardProps
         <h3 className="mt-1 font-serif text-2xl leading-tight">{item.title}</h3>
         <p className="mt-2 text-sm leading-relaxed text-foreground/75">{item.description}</p>
         <p className="mt-3 text-sm">
-          <span className="font-semibold">From {formatPrice(item.startingPrice)}</span>
-          <span className="text-foreground/70"> · {item.servings}</span>
+          <span className="font-semibold">{priceLine(item)}</span>
         </p>
         <Button variant="secondary" size="sm" className="mt-4" onClick={() => onInquire(item)}>
           Inquire About This Design

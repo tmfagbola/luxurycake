@@ -1,13 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { catalog } from "@/data/catalog";
+import { catalog, categories } from "@/data/catalog";
 import { useUiStore } from "@/store/ui-store";
 
 /** Full-bleed strip of four photographs. Each links back to its category in the exhibition. */
 export function PhotoStrip() {
   const setFilter = useUiStore((s) => s.setFilter);
-  const picks = catalog.filter((i) => i.type === "image").slice(0, 4);
+  // One photograph per category, so the strip shows the full range.
+  const picks = categories
+    .map((c) => catalog.find((i) => i.category === c.id && i.type === "image"))
+    .filter((i): i is NonNullable<typeof i> => Boolean(i));
   return (
     <section aria-label="From our kitchen" className="grid grid-cols-2 md:grid-cols-4">
       {picks.map((item) => (

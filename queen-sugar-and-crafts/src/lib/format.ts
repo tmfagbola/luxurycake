@@ -60,3 +60,11 @@ export function formatShortDate(value: string | undefined): string {
     year: "numeric",
   }).format(date);
 }
+
+/** "From £85 · Serves 14-18", or "Price on request" when neither is set. */
+export function priceLine(item: { startingPrice?: number; servings?: string }): string {
+  const parts: string[] = [];
+  if (item.startingPrice !== undefined) parts.push(`From ${formatPrice(item.startingPrice)}`);
+  if (item.servings) parts.push(item.servings);
+  return parts.length ? parts.join(" · ") : "Price on request";
+}

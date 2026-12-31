@@ -24,6 +24,7 @@ export function Hero() {
         posterAlt={hero.posterAlt}
         videoSrc={hero.videoSrc}
         embedUrl={hero.embedUrl}
+        posterPosition={hero.posterPosition}
         priority
         sizes="100vw"
       />

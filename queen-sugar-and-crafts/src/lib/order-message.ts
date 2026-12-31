@@ -1,6 +1,9 @@
 import { siteConfig } from "@/data/site";
 import {
+  ALLERGIES,
+  BUDGETS,
   CONTACT_METHODS,
+  CONTACT_TOPICS,
   FILLINGS,
   FINISHES,
   OCCASIONS,
@@ -23,7 +26,10 @@ function sizeText(order: InquiryOrder): string {
 }
 
 function referenceText(item: CatalogItem | undefined): string {
-  return item ? `${item.title} (from ${formatPrice(item.startingPrice)})` : "";
+  if (!item) return "";
+  return item.startingPrice !== undefined
+    ? `${item.title} (from ${formatPrice(item.startingPrice)})`
+    : item.title;
 }
 
 function fulfilmentText(order: InquiryOrder): string {
@@ -31,6 +37,12 @@ function fulfilmentText(order: InquiryOrder): string {
     return order.address ? `Delivery to ${order.address}` : "Delivery";
   }
   return "Pickup";
+}
+
+function allergyText(order: Pick<InquiryOrder, "allergies" | "allergyOther">): string {
+  const picked = order.allergies.map((id) => labelOf(ALLERGIES, id));
+  if (order.allergyOther.trim()) picked.push(order.allergyOther.trim());
+  return picked.join(", ");
 }
 
 /** Ordered label/value pairs. Empty values are removed by the callers. */
@@ -42,6 +54,9 @@ export function orderLines(order: InquiryOrder, item: CatalogItem | undefined): 
     ["Sponge", labelOf(SPONGES, order.sponge)],
     ["Filling", labelOf(FILLINGS, order.filling)],
     ["Finish", labelOf(FINISHES, order.finish)],
+    ["Message on cake", order.cakeMessage.trim()],
+    ["Allergies / dietary", allergyText(order)],
+    ["Budget", labelOf(BUDGETS, order.budget)],
     ["Reference design", referenceText(item)],
     ["Reference links", order.referenceLinks.join(", ")],
     ["Delivery or pickup", fulfilmentText(order)],
@@ -75,7 +90,14 @@ export function buildOrderMessage(order: InquiryOrder, item: CatalogItem | undef
 
 export function buildContactMessage(msg: ContactMessage): string {
   const lines = contactLines({ ...msg, preferredContact: undefined }).map(([l, v]) => `*${l}:* ${v}`);
-  return [`*New Contact Message: ${siteConfig.name}*`, "", msg.message.trim(), "", ...lines].join("\n");
+  return [
+    `*New Contact Message: ${siteConfig.name}*`,
+    `*Topic:* ${labelOf(CONTACT_TOPICS, msg.topic)}`,
+    "",
+    msg.message.trim(),
+    "",
+    ...lines,
+  ].join("\n");
 }
 
 export function buildWhatsAppUrl(number: string, message: string): string {
@@ -98,6 +120,9 @@ export function buildFormspreePayload(order: InquiryOrder, item: CatalogItem | u
     sponge: labelOf(SPONGES, order.sponge),
     filling: labelOf(FILLINGS, order.filling),
     finish: labelOf(FINISHES, order.finish),
+    cakeMessage: order.cakeMessage.trim(),
+    allergies: allergyText(order),
+    budget: labelOf(BUDGETS, order.budget),
     referenceItem: referenceText(item),
     referenceLinks: order.referenceLinks.join(", "),
     fulfilment: order.fulfilment === "delivery" ? "Delivery" : "Pickup",
@@ -116,7 +141,8 @@ export function buildFormspreePayload(order: InquiryOrder, item: CatalogItem | u
 
 export function buildContactPayload(msg: ContactMessage): FormspreePayload {
   const payload: FormspreePayload = {
-    _subject: `New contact message from ${msg.name}`,
+    _subject: `${labelOf(CONTACT_TOPICS, msg.topic)}: message from ${msg.name}`,
+    topic: labelOf(CONTACT_TOPICS, msg.topic),
     name: msg.name,
     email: msg.email,
     phone: msg.phone,

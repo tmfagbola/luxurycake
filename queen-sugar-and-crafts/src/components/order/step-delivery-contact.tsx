@@ -41,7 +41,7 @@ export function StepDeliveryContact() {
       className="space-y-6"
       onSubmit={handleSubmit((values) => {
         updateDraft(values);
-        setStep(4);
+        setStep(5);
       })}
     >
       <fieldset className="space-y-2">

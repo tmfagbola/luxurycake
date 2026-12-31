@@ -349,6 +349,10 @@ Installed: Next.js 16, React 19, Tailwind v4, zod 4.
 
 v1 has no payment. Prices shown are "From £X" guides, and the final quote is agreed over WhatsApp or email. For v2, the likely path is a server route that creates a gateway checkout session (for example a deposit) from the validated `InquiryOrder`. Nothing in v1 blocks this: the order schema and message builders are pure and reusable, and the submission layer sits behind `SubmitActions`, where a third action can be added.
 
-## 13. Open Questions
+## 13. Form update (R14)
+
+`stepDetailsSchema` (cake message, allergies array, allergy other, budget) is merged into `inquirySchema`. `OrderStep` is 0 to 5 (5 is review, `REVIEW_STEP`). `SubmitActions` takes `showWhatsApp` and `emailLabel`; the contact section uses `showWhatsApp={false}`. Contact payload adds `topic` and uses it in `_subject`.
+
+## 14. Open Questions
 
 1. Photos: this design treats product photography as the centerpiece and does not let customers upload files. If you meant customer upload of reference photos, that needs a storage provider (Vercel Blob or Cloudinary) and a different email path, because Formspree JSON cannot carry files. Say so and I will add it as a follow-up.

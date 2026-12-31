@@ -8,7 +8,7 @@ import { Camera } from "lucide-react";
 import { Field } from "@/components/ui/field";
 import { Select, Textarea } from "@/components/ui/input";
 import { catalog, getItem } from "@/data/catalog";
-import { formatPrice } from "@/lib/format";
+import { priceLine } from "@/lib/format";
 import { stepInspirationSchema } from "@/lib/schemas";
 import { useOrderStore } from "@/store/order-store";
 import { STEP_FORM_ID } from "./step-occasion";
@@ -76,7 +76,7 @@ export function StepInspiration() {
           referenceLinks: splitLinks(v.linksText),
           notes: v.notes.trim(),
         });
-        setStep(3);
+        setStep(4);
       })}
     >
       {item && thumb ? (
@@ -85,7 +85,7 @@ export function StepInspiration() {
           <div className="min-w-0">
             <p className="text-xs uppercase tracking-[0.18em] text-accent-strong">Your inspiration</p>
             <p className="truncate font-serif text-lg">{item.title}</p>
-            <p className="text-sm text-foreground/75">From {formatPrice(item.startingPrice)}</p>
+            <p className="text-sm text-foreground/75">{priceLine(item)}</p>
           </div>
         </div>
       ) : null}
@@ -116,7 +116,7 @@ export function StepInspiration() {
         {(aria) => <Textarea {...aria} rows={3} placeholder="https://" {...register("linksText")} />}
       </Field>
 
-      <Field id="notes" label="Theme, colors and craft notes" error={errors.notes?.message}>
+      <Field id="notes" label="Theme, colors and other notes" error={errors.notes?.message}>
         {(aria) => (
           <>
             <Textarea

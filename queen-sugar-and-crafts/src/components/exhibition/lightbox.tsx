@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { EmbedPlayer } from "@/components/media/embed-player";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { formatPrice } from "@/lib/format";
+import { priceLine } from "@/lib/format";
 import { parseEmbedUrl } from "@/lib/media";
 import type { CatalogItem } from "@/types/catalog";
 
@@ -73,8 +73,7 @@ export function Lightbox({ items, activeId, onChange, onInquire }: LightboxProps
               {item.description}
             </DialogDescription>
             <p className="text-sm">
-              <span className="font-semibold">From {formatPrice(item.startingPrice)}</span>
-              <span className="text-background/75"> · {item.servings}</span>
+              <span className="font-semibold">{priceLine(item)}</span>
             </p>
             <Button variant="light" size="lg" onClick={() => onInquire(item)} className="mt-2 w-full">
               Inquire About This Design

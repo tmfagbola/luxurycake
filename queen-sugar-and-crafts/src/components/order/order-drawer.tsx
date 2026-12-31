@@ -7,9 +7,10 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/
 import { getItem } from "@/data/catalog";
 import { buildFormspreePayload, buildOrderMessage } from "@/lib/order-message";
 import { inquirySchema } from "@/lib/schemas";
-import { useOrderStore } from "@/store/order-store";
+import { REVIEW_STEP, useOrderStore } from "@/store/order-store";
 import { Confirmation } from "./confirmation";
 import { OrderSummary } from "./order-summary";
+import { StepDetails } from "./step-details";
 import { StepDeliveryContact } from "./step-delivery-contact";
 import { StepInspiration } from "./step-inspiration";
 import { StepOccasion, STEP_FORM_ID } from "./step-occasion";
@@ -33,7 +34,7 @@ export function OrderDrawer() {
 
   const parsed = inquirySchema.safeParse(draft);
   const done = status === "success";
-  const title = done ? "Inquiry sent" : step === 4 ? "Review your order" : STEP_TITLES[step];
+  const title = done ? "Inquiry sent" : step === REVIEW_STEP ? "Review your order" : STEP_TITLES[step];
 
   function prepare(): PreparedSubmission | null {
     if (!parsed.success) return null;
@@ -49,7 +50,7 @@ export function OrderDrawer() {
       <SheetContent closeLabel="Close order form">
         <div className="border-b border-line px-6 pb-5 pt-6">
           <p className="text-xs uppercase tracking-[0.2em] text-accent-strong">
-            {done ? "All done" : step === 4 ? "Final step" : `Step ${step + 1} of 4`}
+            {done ? "All done" : step === REVIEW_STEP ? "Final step" : `Step ${step + 1} of 5`}
           </p>
           <SheetTitle
             ref={headingRef}
@@ -61,7 +62,7 @@ export function OrderDrawer() {
           <SheetDescription className="sr-only">
             Custom order inquiry for Queen Sugar and Crafts
           </SheetDescription>
-          {!done ? <div className="mt-4"><Stepper step={step === 4 ? 3 : step} /></div> : null}
+          {!done ? <div className="mt-4"><Stepper step={step === REVIEW_STEP ? 4 : step} /></div> : null}
         </div>
 
         <div className="flex-1 overflow-y-auto px-6 py-6">
@@ -72,8 +73,10 @@ export function OrderDrawer() {
           ) : step === 1 ? (
             <StepSizeFlavor />
           ) : step === 2 ? (
-            <StepInspiration />
+            <StepDetails />
           ) : step === 3 ? (
+            <StepInspiration />
+          ) : step === 4 ? (
             <StepDeliveryContact />
           ) : parsed.success ? (
             <div className="space-y-6">
@@ -110,7 +113,7 @@ export function OrderDrawer() {
         {!done ? (
           <div className="flex items-center justify-between gap-3 border-t border-line bg-background px-6 py-4">
             {step > 0 ? (
-              <Button variant="ghost" onClick={() => setStep((step - 1) as 0 | 1 | 2 | 3)}>
+              <Button variant="ghost" onClick={() => setStep((step - 1) as 0 | 1 | 2 | 3 | 4)}>
                 <ArrowLeft className="h-4 w-4" aria-hidden /> Back
               </Button>
             ) : (
@@ -118,9 +121,9 @@ export function OrderDrawer() {
                 Start over
               </Button>
             )}
-            {step < 4 ? (
+            {step < REVIEW_STEP ? (
               <Button type="submit" form={STEP_FORM_ID}>
-                {step === 3 ? "Review order" : "Next"} <ArrowRight className="h-4 w-4" aria-hidden />
+                {step === 4 ? "Review order" : "Next"} <ArrowRight className="h-4 w-4" aria-hidden />
               </Button>
             ) : (
               <Button variant="ghost" onClick={reset}>

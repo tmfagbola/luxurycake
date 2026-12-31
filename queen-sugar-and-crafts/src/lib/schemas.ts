@@ -1,6 +1,9 @@
 import { z } from "zod";
 import {
+  ALLERGY_IDS,
+  BUDGET_IDS,
   CONTACT_METHOD_IDS,
+  CONTACT_TOPIC_IDS,
   FILLING_IDS,
   FINISH_IDS,
   FULFILMENT_IDS,
@@ -29,6 +32,13 @@ export const stepSizeFlavorSchema = z.object({
   sponge: z.enum(SPONGE_IDS, { error: "Please choose a sponge flavor" }),
   filling: z.enum(FILLING_IDS, { error: "Please choose a filling" }),
   finish: z.enum(FINISH_IDS, { error: "Please choose a finish" }),
+});
+
+export const stepDetailsSchema = z.object({
+  cakeMessage: z.string().trim().max(80, "Keep the cake message to 80 characters or fewer"),
+  allergies: z.array(z.enum(ALLERGY_IDS)),
+  allergyOther: z.string().trim().max(200, "Up to 200 characters"),
+  budget: z.enum(BUDGET_IDS).optional(),
 });
 
 const linkSchema = z.url({ error: "Enter a full link starting with https://" });
@@ -69,15 +79,17 @@ export const stepDeliverySchema = z
 export const inquirySchema = z.object({
   ...stepOccasionSchema.shape,
   ...stepSizeFlavorSchema.shape,
+  ...stepDetailsSchema.shape,
   ...stepInspirationSchema.shape,
   ...stepDeliverySchema.shape,
 });
 
 export type StepOccasion = z.infer<typeof stepOccasionSchema>;
 export type StepSizeFlavor = z.infer<typeof stepSizeFlavorSchema>;
+export type StepDetails = z.infer<typeof stepDetailsSchema>;
 export type StepInspiration = z.infer<typeof stepInspirationSchema>;
 export type StepDelivery = z.infer<typeof stepDeliverySchema>;
-export type InquiryOrder = StepOccasion & StepSizeFlavor & StepInspiration & StepDelivery;
+export type InquiryOrder = StepOccasion & StepSizeFlavor & StepDetails & StepInspiration & StepDelivery;
 
 export type InquiryDraft = Partial<InquiryOrder>;
 
@@ -86,6 +98,7 @@ export const contactSchema = z
     name: z.string().trim().min(2, "Please enter your name").max(100),
     email: optionalOr(emailSchema),
     phone: optionalOr(phoneSchema),
+    topic: z.enum(CONTACT_TOPIC_IDS, { error: "Please choose a topic" }),
     message: z.string().trim().min(5, "Please write a short message").max(1000),
   })
   .superRefine((v, ctx) => {

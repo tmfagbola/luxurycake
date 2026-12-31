@@ -50,6 +50,35 @@ export const CONTACT_METHODS = [
   { id: "whatsapp", label: "WhatsApp" },
 ] as const;
 
+/** Edit these lists to change what customers can pick. Keep each `id` unique and lowercase. */
+export const BUDGETS = [
+  { id: "under-50", label: "Under £50" },
+  { id: "50-100", label: "£50 to £100" },
+  { id: "100-200", label: "£100 to £200" },
+  { id: "200-400", label: "£200 to £400" },
+  { id: "400-plus", label: "£400 or more" },
+  { id: "flexible", label: "Not sure yet, please advise" },
+] as const;
+
+export const ALLERGIES = [
+  { id: "nuts", label: "Tree nuts" },
+  { id: "peanuts", label: "Peanuts" },
+  { id: "gluten", label: "Gluten / wheat" },
+  { id: "dairy", label: "Dairy / milk" },
+  { id: "eggs", label: "Eggs" },
+  { id: "soy", label: "Soy" },
+  { id: "sesame", label: "Sesame" },
+  { id: "alcohol-free", label: "No alcohol (alcohol-free)" },
+] as const;
+
+export const CONTACT_TOPICS = [
+  { id: "quote", label: "Quote for a custom cake" },
+  { id: "question", label: "General question" },
+  { id: "existing-order", label: "Change or check an existing order" },
+  { id: "events", label: "Events or large orders" },
+  { id: "feedback", label: "Feedback" },
+] as const;
+
 type Ids<T extends readonly { id: string }[]> = T[number]["id"];
 export type OccasionId = Ids<typeof OCCASIONS>;
 export type SizeId = Ids<typeof SIZES>;
@@ -58,6 +87,9 @@ export type FillingId = Ids<typeof FILLINGS>;
 export type FinishId = Ids<typeof FINISHES>;
 export type FulfilmentId = Ids<typeof FULFILMENTS>;
 export type ContactMethodId = Ids<typeof CONTACT_METHODS>;
+export type BudgetId = Ids<typeof BUDGETS>;
+export type AllergyId = Ids<typeof ALLERGIES>;
+export type ContactTopicId = Ids<typeof CONTACT_TOPICS>;
 
 const idsOf = <T extends readonly { id: string }[]>(list: T) =>
   list.map((o) => o.id) as unknown as [Ids<T>, ...Ids<T>[]];
@@ -69,6 +101,9 @@ export const FILLING_IDS = idsOf(FILLINGS);
 export const FINISH_IDS = idsOf(FINISHES);
 export const FULFILMENT_IDS = idsOf(FULFILMENTS);
 export const CONTACT_METHOD_IDS = idsOf(CONTACT_METHODS);
+export const BUDGET_IDS = idsOf(BUDGETS);
+export const ALLERGY_IDS = idsOf(ALLERGIES);
+export const CONTACT_TOPIC_IDS = idsOf(CONTACT_TOPICS);
 
 export function labelOf<T extends readonly { id: string; label: string }[]>(
   list: T,
