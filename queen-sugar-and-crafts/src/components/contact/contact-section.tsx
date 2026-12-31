@@ -6,7 +6,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Clock, MapPin } from "lucide-react";
 import { SubmitActions, type PreparedSubmission } from "@/components/order/submit-actions";
 import { Field } from "@/components/ui/field";
-import { Input, Textarea } from "@/components/ui/input";
+import { Input, Select, Textarea } from "@/components/ui/input";
+import { CONTACT_TOPICS } from "@/data/order-options";
 import { siteConfig } from "@/data/site";
 import { buildContactMessage, buildContactPayload } from "@/lib/order-message";
 import { contactSchema, type ContactMessage } from "@/lib/schemas";
@@ -21,7 +22,7 @@ export function ContactSection() {
     formState: { errors },
   } = useForm<ContactMessage>({
     resolver: zodResolver(contactSchema),
-    defaultValues: { name: "", email: "", phone: "", message: "" },
+    defaultValues: { name: "", email: "", phone: "", topic: undefined, message: "" },
   });
 
   /** Synchronous so the WhatsApp tab opens inside the click event. */
@@ -47,8 +48,8 @@ export function ContactSection() {
             <span className="h-px w-16 bg-gold/70" />
           </div>
           <p className="mt-6 text-foreground/80">
-            Questions about flavors, allergies, or availability? Send us a message on WhatsApp or through the
-            form. For a full custom order, use the Order Inquiry button.
+            Questions about flavors, allergies, or availability? Send us a message and we will reply by email or
+            phone within one working day. For a full custom order, use the Order Inquiry button.
           </p>
           <div className="mt-8 border border-gold/70 p-2">
             <div className="border border-gold/40 p-6">
@@ -98,11 +99,27 @@ export function ContactSection() {
                   {(aria) => <Input {...aria} type="tel" autoComplete="tel" {...register("phone")} />}
                 </Field>
               </div>
+              <Field id="contact-topic" label="What is your message about?" required error={errors.topic?.message}>
+                {(aria) => (
+                  <Select {...aria} defaultValue="" {...register("topic")}>
+                    <option value="" disabled>
+                      Choose a topic
+                    </option>
+                    {CONTACT_TOPICS.map((t) => (
+                      <option key={t.id} value={t.id}>
+                        {t.label}
+                      </option>
+                    ))}
+                  </Select>
+                )}
+              </Field>
               <Field id="contact-message" label="Message" required error={errors.message?.message}>
                 {(aria) => <Textarea {...aria} rows={5} maxLength={1000} {...register("message")} />}
               </Field>
               <SubmitActions
                 prepare={prepare}
+                showWhatsApp={false}
+                emailLabel="Send message"
                 successMessage="Thank you! Your message has been sent."
                 onEmailSent={() => {
                   reset();

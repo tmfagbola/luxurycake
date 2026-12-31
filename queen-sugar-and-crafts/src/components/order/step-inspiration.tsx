@@ -76,7 +76,7 @@ export function StepInspiration() {
           referenceLinks: splitLinks(v.linksText),
           notes: v.notes.trim(),
         });
-        setStep(3);
+        setStep(4);
       })}
     >
       {item && thumb ? (
@@ -116,7 +116,7 @@ export function StepInspiration() {
         {(aria) => <Textarea {...aria} rows={3} placeholder="https://" {...register("linksText")} />}
       </Field>
 
-      <Field id="notes" label="Theme, colors and craft notes" error={errors.notes?.message}>
+      <Field id="notes" label="Theme, colors and other notes" error={errors.notes?.message}>
         {(aria) => (
           <>
             <Textarea

@@ -188,3 +188,13 @@ Acceptance criteria:
 6. Business hours SHALL appear in a double-gold-bordered box with dotted leaders.
 7. The footer SHALL be dark, with a centered crown mark, script tagline, diamond-shaped social buttons, hours and pickup details.
 8. The brand palette in R8 still applies. Gold text on dark backgrounds meets AA contrast; on cream it stays decorative.
+
+### R14. Form Content (update)
+
+Acceptance criteria:
+1. The order drawer SHALL have five steps plus review: (1) Occasion & date, (2) Size & flavor, (3) Cake details, (4) Inspiration, (5) Delivery & contact.
+2. Step 3 "Cake details" SHALL contain: a message-on-the-cake field (optional, max 80 characters, with counter), allergy and dietary checkboxes (tree nuts, peanuts, gluten/wheat, dairy/milk, eggs, soy, sesame, alcohol-free) plus an "other allergies or details" field (max 200 characters), and a budget range select (optional): under £50, £50 to £100, £100 to £200, £200 to £400, £400 or more, not sure yet.
+3. Message, allergies and budget SHALL appear in the review summary, the WhatsApp message and the Formspree payload (`cakeMessage`, `allergies`, `budget`), and SHALL be omitted when empty.
+4. Option lists (occasions, sizes, sponges, fillings, finishes, budgets, allergies, contact topics) SHALL live in `src/data/order-options.ts` so the owner can edit them.
+5. The Contact Us form SHALL be email-only (Formspree). It SHALL collect name, email or phone (at least one), a required topic (quote, general question, existing order, events, feedback) and a message, and SHALL show a single "Send message" button. This replaces R12.11 for the contact form.
+6. Catalog price and servings SHALL be optional. Items without them SHALL show "Price on request".

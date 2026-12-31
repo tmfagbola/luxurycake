@@ -1,7 +1,13 @@
 import { cn } from "@/lib/utils";
 import type { OrderStep } from "@/store/order-store";
 
-export const STEP_TITLES = ["Occasion & date", "Size & flavor", "Inspiration", "Delivery & contact"] as const;
+export const STEP_TITLES = [
+  "Occasion & date",
+  "Size & flavor",
+  "Cake details",
+  "Inspiration",
+  "Delivery & contact",
+] as const;
 
 export function Stepper({ step }: { step: OrderStep }) {
   return (

@@ -21,6 +21,10 @@ const order: InquiryOrder = {
   filling: "raspberry-jam",
   finish: "fondant",
   referenceItemId: "gilded-ivory-wedding",
+  cakeMessage: "Happy 40th Amara",
+  allergies: ["nuts", "dairy"],
+  allergyOther: "Mild shellfish allergy",
+  budget: "200-400",
   referenceLinks: [],
   notes: "Gold leaf & pale pink flowers",
   fulfilment: "delivery",
@@ -45,12 +49,20 @@ describe("buildOrderMessage", () => {
       "Gilded Ivory (from £360)",
       "Delivery to 12 High St, Leeds",
       "Gold leaf & pale pink flowers",
+      "Happy 40th Amara",
+      "Tree nuts, Dairy / milk, Mild shellfish allergy",
+      "£200 to £400",
       "Amara",
       "amara@example.com",
       "WhatsApp",
     ]) {
       expect(msg).toContain(text);
     }
+  });
+
+  it("omits cake message, allergies and budget when empty", () => {
+    const bare = buildOrderMessage({ ...order, cakeMessage: "", allergies: [], allergyOther: "", budget: undefined }, undefined);
+    for (const label of ["Message on cake", "Allergies", "Budget"]) expect(bare).not.toContain(label);
   });
 
   it("omits empty fields", () => {
@@ -72,6 +84,9 @@ describe("buildFormspreePayload", () => {
     expect(payload.occasion).toBe("Wedding");
     expect(payload.fulfilment).toBe("Delivery");
     expect(payload.address).toBe("12 High St, Leeds");
+    expect(payload.cakeMessage).toBe("Happy 40th Amara");
+    expect(payload.allergies).toBe("Tree nuts, Dairy / milk, Mild shellfish allergy");
+    expect(payload.budget).toBe("£200 to £400");
     expect(payload._replyto).toBe("amara@example.com");
     expect(payload._gotcha).toBe("");
     expect(payload._subject).toContain("Wedding");
