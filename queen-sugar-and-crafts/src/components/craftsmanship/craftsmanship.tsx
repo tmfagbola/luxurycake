@@ -71,7 +71,7 @@ export function Craftsmanship() {
               />
             )}
           </MediaFrame>
-          <figcaption className="mt-4 text-center text-sm text-foreground/70">{craft.video.caption}</figcaption>
+          <figcaption className="mt-4 text-center text-sm text-foreground/70">{hasVideo ? craft.video.caption : craft.video.stillCaption}</figcaption>
         </figure>
       </div>
     </section>

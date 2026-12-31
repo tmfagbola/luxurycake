@@ -8,10 +8,13 @@ export const siteConfig = {
   /** Earliest event date customers can choose, in days from today. */
   leadTimeDays: 7,
   hero: {
-    poster: "/images/hero-poster.jpg",
-    videoSrc: "/videos/hero.mp4" as string | undefined,
+    poster: "/images/cakes/gold-leaf-celebration.jpeg",
+    /** Vertical focus of the poster photo when it is cropped to fill the hero. */
+    posterPosition: "50% 22%",
+    /** Add your compressed MP4 to /public/videos/ and set this to "/videos/hero.mp4". */
+    videoSrc: undefined as string | undefined,
     embedUrl: undefined as string | undefined,
-    posterAlt: "A hand-decorated blush wedding cake on a marble stand",
+    posterAlt: "A white celebration cake decorated with gold leaf and gold and white spheres",
   },
   craft: {
     eyebrow: "Behind the scenes",
@@ -37,16 +40,18 @@ export const siteConfig = {
     ] as const,
     quote: "Every cake is a small piece of art you can eat.",
     video: {
-      poster: "/images/cakes/process-poster.jpg",
-      videoSrc: "/videos/process.mp4" as string | undefined,
+      poster: "/images/cakes/gold-fan-marble.jpeg",
+      /** Add your process video to /public/videos/ and set this to "/videos/process.mp4". */
+      videoSrc: undefined as string | undefined,
       embedUrl: undefined as string | undefined,
       caption: "Watch a cake come together in our studio.",
-      alt: "Hands decorating a cake in the studio",
+      stillCaption: "Every line, edge and flourish is finished by hand.",
+      alt: "A tall cake with marbled blush fondant, gold edging and a gold fan topper",
     },
   },
   band: {
-    image: "/images/cakes/celebration-1.jpg",
-    alt: "A celebration cake finished with fresh berries",
+    image: "/images/cakes/roses-gold-fans.jpeg",
+    alt: "A tall white cake with sugar roses, gold spheres and gold fans",
     script: "made with love",
     quote: "Every cake is a small piece of art you can eat.",
   },

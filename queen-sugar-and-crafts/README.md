@@ -26,11 +26,11 @@ In Formspree, restrict allowed domains to your site to reduce spam.
 ## Your content
 
 - Photos: `public/images/cakes/` (see its README).
-- Videos: `public/videos/` (see its README). Hero uses `hero.mp4`; keep files under 10 MB.
+- Videos: `public/videos/` (see its README). None are included yet, so the hero and craftsmanship section show photos. Keep each file under 10 MB.
 - Gallery items: `src/data/catalog.ts`. Brand text, hours, address, hero and process video: `src/data/site.ts`.
 - Currency is GBP and the minimum lead time is 7 days (`siteConfig.leadTimeDays`).
 
-The current images and videos are placeholders. Replace them.
+Prices and servings are optional per item; items without them show "Price on request".
 
 ## Deploy to Vercel
 

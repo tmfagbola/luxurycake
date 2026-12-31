@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getItem } from "@/data/catalog";
+import type { CatalogItem } from "@/types/catalog";
 import {
   buildFormspreePayload,
   buildOrderMessage,
@@ -7,6 +7,11 @@ import {
   stripWhatsAppMarkup,
 } from "./order-message";
 import type { InquiryOrder } from "./schemas";
+
+const ref: CatalogItem = {
+  id: "gilded-ivory-wedding", type: "image", title: "Gilded Ivory", description: "d", category: "wedding",
+  startingPrice: 360, servings: "Serves 30-40", alt: "alt", aspect: "square", src: "/images/cakes/x.jpg",
+};
 
 const order: InquiryOrder = {
   occasion: "wedding",
@@ -27,7 +32,7 @@ const order: InquiryOrder = {
 };
 
 describe("buildOrderMessage", () => {
-  const msg = buildOrderMessage(order, getItem(order.referenceItemId));
+  const msg = buildOrderMessage(order, ref);
 
   it("contains every selected detail", () => {
     for (const text of [
@@ -62,7 +67,7 @@ describe("buildWhatsAppUrl", () => {
 });
 
 describe("buildFormspreePayload", () => {
-  const payload = buildFormspreePayload(order, getItem(order.referenceItemId));
+  const payload = buildFormspreePayload(order, ref);
   it("has readable fields, reply-to and an empty honeypot", () => {
     expect(payload.occasion).toBe("Wedding");
     expect(payload.fulfilment).toBe("Delivery");
@@ -72,7 +77,7 @@ describe("buildFormspreePayload", () => {
     expect(payload._subject).toContain("Wedding");
   });
   it("uses the same text as WhatsApp, without bold markers", () => {
-    expect(payload.message).toBe(stripWhatsAppMarkup(buildOrderMessage(order, getItem(order.referenceItemId))));
+    expect(payload.message).toBe(stripWhatsAppMarkup(buildOrderMessage(order, ref)));
     expect(payload.message).not.toContain("*");
   });
   it("skips _replyto without an email", () => {

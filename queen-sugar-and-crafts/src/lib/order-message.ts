@@ -23,7 +23,10 @@ function sizeText(order: InquiryOrder): string {
 }
 
 function referenceText(item: CatalogItem | undefined): string {
-  return item ? `${item.title} (from ${formatPrice(item.startingPrice)})` : "";
+  if (!item) return "";
+  return item.startingPrice !== undefined
+    ? `${item.title} (from ${formatPrice(item.startingPrice)})`
+    : item.title;
 }
 
 function fulfilmentText(order: InquiryOrder): string {

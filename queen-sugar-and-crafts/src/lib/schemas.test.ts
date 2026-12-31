@@ -30,3 +30,25 @@ describe("contactSchema", () => {
   it("needs a contact method", () =>
     expect(contactSchema.safeParse({ name: "Amara", email: "", phone: "", message: "Hello there" }).success).toBe(false));
 });
+
+import { priceLine } from "./format";
+import { buildOrderMessage } from "./order-message";
+import { getItem } from "@/data/catalog";
+
+describe("items without a price", () => {
+  it("says price on request", () => expect(priceLine({})).toBe("Price on request"));
+  it("shows price and servings when set", () =>
+    expect(priceLine({ startingPrice: 85, servings: "Serves 14-18" })).toBe("From £85 · Serves 14-18"));
+  it("omits the price from the order message", () => {
+    const item = getItem("gold-leaf-celebration");
+    const msg = buildOrderMessage(
+      {
+        occasion: "birthday", eventDate: "2030-06-14", size: "8-round", sponge: "vanilla", filling: "raspberry-jam",
+        finish: "buttercream", referenceItemId: item?.id, referenceLinks: [], notes: "", fulfilment: "pickup",
+        address: "", name: "Amara", email: "a@b.co", phone: "",
+      },
+      item,
+    );
+    expect(msg).toContain("*Reference design:* Gold Leaf Celebration\n");
+  });
+});
