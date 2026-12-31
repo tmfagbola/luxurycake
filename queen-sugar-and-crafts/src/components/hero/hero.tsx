@@ -1,0 +1,70 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { ChevronDown } from "lucide-react";
+import { AmbientVideo } from "@/components/media/ambient-video";
+import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/data/site";
+import { useOrderStore } from "@/store/order-store";
+
+const ease = [0.22, 1, 0.36, 1] as const;
+
+export function Hero() {
+  const openOrder = useOrderStore((s) => s.openOrder);
+  const { hero } = siteConfig;
+
+  return (
+    <section
+      id="top"
+      aria-labelledby="hero-title"
+      className="theme-dark relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden bg-background"
+    >
+      <AmbientVideo
+        poster={hero.poster}
+        posterAlt={hero.posterAlt}
+        videoSrc={hero.videoSrc}
+        embedUrl={hero.embedUrl}
+        priority
+        sizes="100vw"
+      />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/25 to-black/75" />
+
+      <motion.div
+        initial={{ opacity: 0, y: 28 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, ease }}
+        className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-6 pb-24 pt-32 text-center"
+      >
+        <p className="text-xs uppercase tracking-[0.35em] text-gold">Bespoke cakes &amp; handmade crafts</p>
+        <h1 id="hero-title" className="mt-6 font-script leading-[0.85]">
+          <span className="block text-[4.25rem] text-gold sm:text-8xl lg:text-[9rem]">Queen Sugar</span>
+          <span className="block text-6xl text-foreground sm:ml-24 sm:text-7xl lg:ml-40 lg:text-[7rem]">
+            and Crafts
+          </span>
+        </h1>
+        <p className="mt-8 max-w-md text-base leading-relaxed text-foreground/90 md:text-lg">{siteConfig.tagline}</p>
+        <div className="mt-10 flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row">
+          <Button asChild size="lg" variant="gold" className="w-full rounded-none sm:w-auto">
+            <a href="#exhibition">Explore Exhibition</a>
+          </Button>
+          <Button
+            size="lg"
+            variant="secondary"
+            onClick={() => openOrder()}
+            className="w-full rounded-none border-foreground/70 uppercase tracking-[0.16em] sm:w-auto"
+          >
+            Request Custom Order
+          </Button>
+        </div>
+      </motion.div>
+
+      <a
+        href="#specialties"
+        aria-label="Scroll down"
+        className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 text-foreground/80 hover:text-gold"
+      >
+        <ChevronDown className="h-8 w-8 animate-bounce motion-reduce:animate-none" aria-hidden />
+      </a>
+    </section>
+  );
+}
