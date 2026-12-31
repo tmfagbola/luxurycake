@@ -58,6 +58,16 @@ export const siteConfig = {
     instagramUrl: "https://www.instagram.com/queensugarandcrafts",
     instagramHandle: "@queensugarandcrafts",
   },
+  /** Used by the footer and the Privacy Notice page. Replace the placeholders before launch. */
+  legal: {
+    /** Name of the person or company that runs the business (the "data controller"). */
+    controllerName: "Queen Sugar and Crafts",
+    contactEmail: "info@your-domain.com",
+    postalAddress: "12 Example Street, Your Town, AB1 2CD",
+    /** How long order and enquiry details are kept after your last contact with a customer. */
+    retention: "12 months",
+    lastUpdated: "1 January 2027",
+  },
   hours: [
     { days: "Monday to Friday", hours: "9:00 to 17:00" },
     { days: "Saturday", hours: "10:00 to 15:00" },

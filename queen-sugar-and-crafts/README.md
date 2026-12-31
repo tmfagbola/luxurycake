@@ -32,6 +32,10 @@ In Formspree, restrict allowed domains to your site to reduce spam.
 
 Prices and servings are optional per item; items without them show "Price on request".
 
+## Legal text
+
+The Privacy Notice (`/privacy`) is a template. Before launch, fill in `siteConfig.legal` in `src/data/site.ts` (business name, email, postal address, retention period, date) and check the wording matches what you really do. UK businesses that handle personal data may also need to pay the ICO data protection fee (ico.org.uk).
+
 ## Deploy to Vercel
 
 Import the repo, set the two environment variables, deploy. No other settings are needed.

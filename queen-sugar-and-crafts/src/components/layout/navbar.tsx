@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { Crown, Menu } from "lucide-react";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/dialog";
@@ -21,10 +22,10 @@ export function Navbar() {
   return (
     <header className="theme-dark fixed inset-x-0 top-0 z-40 border-b border-line bg-background/55 backdrop-blur-md">
       <nav aria-label="Primary" className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-8">
-        <a href="#top" className="flex items-center gap-2 whitespace-nowrap font-serif text-base tracking-tight sm:text-lg md:text-xl">
+        <Link href="/#top" className="flex items-center gap-2 whitespace-nowrap font-serif text-base tracking-tight sm:text-lg md:text-xl">
           <Crown className="hidden h-5 w-5 text-gold sm:block" aria-hidden />
           <span>{siteConfig.name}</span>
-        </a>
+        </Link>
 
         <ul className="hidden items-center gap-8 md:flex">
           {NAV_LINKS.map((l) => (

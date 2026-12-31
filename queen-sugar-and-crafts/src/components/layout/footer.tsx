@@ -59,8 +59,19 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <div className="border-t border-line px-5 py-6 text-center text-xs text-foreground/65">
-        © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+      <div className="border-t border-line px-5 py-6 text-center text-xs leading-relaxed text-foreground/65">
+        <p>
+          © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+        </p>
+        <p className="mx-auto mt-2 max-w-2xl">
+          All photographs, videos, cake designs and text on this website belong to {siteConfig.name}. You may not
+          copy, reproduce or use them without written permission.
+        </p>
+        <p className="mt-2">
+          <a href="/privacy" className="underline underline-offset-4 hover:text-gold">
+            Privacy Notice
+          </a>
+        </p>
       </div>
     </footer>
   );

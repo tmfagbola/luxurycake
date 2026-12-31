@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Clock, MapPin } from "lucide-react";
+import { ConsentCheckbox, PrivacyLink } from "@/components/order/consent-checkbox";
 import { SubmitActions, type PreparedSubmission } from "@/components/order/submit-actions";
 import { Field } from "@/components/ui/field";
 import { Input, Select, Textarea } from "@/components/ui/input";
@@ -22,7 +23,7 @@ export function ContactSection() {
     formState: { errors },
   } = useForm<ContactMessage>({
     resolver: zodResolver(contactSchema),
-    defaultValues: { name: "", email: "", phone: "", topic: undefined, message: "" },
+    defaultValues: { name: "", email: "", phone: "", topic: undefined, message: "", consent: false },
   });
 
   /** Synchronous so the WhatsApp tab opens inside the click event. */
@@ -116,6 +117,10 @@ export function ContactSection() {
               <Field id="contact-message" label="Message" required error={errors.message?.message}>
                 {(aria) => <Textarea {...aria} rows={5} maxLength={1000} {...register("message")} />}
               </Field>
+              <ConsentCheckbox id="contact-consent" error={errors.consent?.message} {...register("consent")}>
+                I agree that Queen Sugar and Crafts may use the details I have given to reply to my message, as
+                explained in the <PrivacyLink />.
+              </ConsentCheckbox>
               <SubmitActions
                 prepare={prepare}
                 showWhatsApp={false}
