@@ -1,6 +1,7 @@
 import { Clock, MapPin } from "lucide-react";
 import { CrownMark } from "@/components/ui/crown-mark";
 import { siteConfig } from "@/data/site";
+import { SocialLinks } from "./social-links";
 import { WhatsAppChatButton } from "./whatsapp-chat-button";
 
 export function Footer() {
@@ -12,20 +13,8 @@ export function Footer() {
         <p className="mt-1 font-display text-sm uppercase tracking-[0.3em]">{siteConfig.name}</p>
         <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-foreground/75">{siteConfig.tagline}</p>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-          <a
-            href={siteConfig.contact.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram (opens in a new tab)"
-            className="group flex h-11 w-11 rotate-45 items-center justify-center border border-gold/70 transition-colors hover:bg-gold"
-          >
-            <svg viewBox="0 0 24 24" className="h-4 w-4 -rotate-45 text-gold group-hover:text-[#2C221E]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <rect x="3" y="3" width="18" height="18" rx="5" />
-              <circle cx="12" cy="12" r="4" />
-              <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
-            </svg>
-          </a>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-6">
+          <SocialLinks />
           <WhatsAppChatButton />
         </div>
 

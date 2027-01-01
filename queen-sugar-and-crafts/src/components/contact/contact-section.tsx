@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Clock, MapPin } from "lucide-react";
+import { SocialLinks } from "@/components/layout/social-links";
 import { ConsentCheckbox, PrivacyLink } from "@/components/order/consent-checkbox";
 import { SubmitActions, type PreparedSubmission } from "@/components/order/submit-actions";
 import { Field } from "@/components/ui/field";
@@ -74,9 +75,21 @@ export function ContactSection() {
             <MapPin className="mt-0.5 h-4 w-4 flex-none text-gold" aria-hidden />
             <span>
               <span className="font-medium">Pickup: </span>
-              <span className="text-foreground/75">{siteConfig.pickup.address}</span>
+              <span className="text-foreground/75">{siteConfig.pickup.address}</span>{" "}
+              <a
+                href={siteConfig.pickup.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent-strong underline underline-offset-4"
+              >
+                Map<span className="sr-only"> (opens in a new tab)</span>
+              </a>
             </span>
           </p>
+          <div className="mt-8">
+            <p className="font-display text-xs uppercase tracking-[0.25em]">Follow our work</p>
+            <SocialLinks className="mt-5 pl-1.5" />
+          </div>
         </div>
 
         <div className="border border-gold/30 bg-white/70 shadow-[0_20px_60px_-30px_rgba(44,34,30,0.35)] p-6 md:p-10 lg:col-span-7">

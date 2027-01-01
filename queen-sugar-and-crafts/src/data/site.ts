@@ -83,15 +83,20 @@ export const siteConfig = {
     quote: "Every cake is a small piece of art you can eat.",
   },
   contact: {
-    instagramUrl: "https://www.instagram.com/queensugarandcrafts",
-    instagramHandle: "@queensugarandcrafts",
+    /** Threads uses the same username as the linked Instagram account. */
+    instagramUrl: "https://www.instagram.com/queenssugarcraft",
+    instagramHandle: "@queenssugarcraft",
+    threadsUrl: "https://www.threads.net/@queenssugarcraft",
+    threadsHandle: "@queenssugarcraft",
+    tiktokUrl: "https://www.tiktok.com/@esthershem1",
+    tiktokHandle: "@esthershem1",
   },
   /** Used by the footer and the Privacy Notice page. Replace the placeholders before launch. */
   legal: {
     /** Name of the person or company that runs the business (the "data controller"). */
     controllerName: "Queen Sugar and Crafts",
     contactEmail: "info@your-domain.com",
-    postalAddress: "12 Example Street, Your Town, AB1 2CD",
+    postalAddress: "1 Artisan Way, Exeter, EX2 7UG",
     /**
      * How long inquiry emails are kept before you delete them, once the inquiry is dealt with.
      * Records you must keep by law (such as invoices and payments) are covered separately in the notice.
@@ -105,8 +110,8 @@ export const siteConfig = {
     { days: "Sunday", hours: "By appointment" },
   ],
   pickup: {
-    address: "12 Example Street, Your Town, AB1 2CD",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=12+Example+Street+Your+Town",
+    address: "1 Artisan Way, Exeter, EX2 7UG",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=1+Artisan+Way+Exeter+EX2+7UG",
     notes: "Pickup by appointment. We will confirm a time slot when we reply to your inquiry.",
   },
 } as const;
