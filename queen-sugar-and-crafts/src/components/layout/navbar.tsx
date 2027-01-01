@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Crown, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
+import { CrownMark } from "@/components/ui/crown-mark";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { useActiveSection } from "@/hooks/use-active-section";
@@ -37,8 +38,8 @@ export function Navbar() {
         solid ? "border-line bg-background/70 backdrop-blur-md" : "border-transparent bg-transparent",
       )}>
       <nav aria-label="Primary" className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-8">
-        <Link href="/#top" className="flex items-center gap-2 whitespace-nowrap font-serif text-base tracking-tight sm:text-lg md:text-xl">
-          <Crown className="hidden h-5 w-5 text-gold sm:block" aria-hidden />
+        <Link href="/#top" className="flex min-w-0 items-center gap-3 whitespace-nowrap font-display text-[0.72rem] uppercase tracking-[0.12em] sm:text-base sm:tracking-[0.18em]">
+          <CrownMark className="hidden h-5 w-8 sm:block" />
           <span>{siteConfig.name}</span>
         </Link>
 
@@ -49,8 +50,8 @@ export function Navbar() {
                 href={l.href}
                 aria-current={active === l.id ? "location" : undefined}
                 className={cn(
-                  "relative py-2 text-sm tracking-wide transition-colors hover:text-accent-strong",
-                  active === l.id && "text-accent-strong after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-gold",
+                  "relative py-2 font-display text-xs uppercase tracking-[0.2em] transition-colors hover:text-gold",
+                  active === l.id && "text-gold after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-gold",
                 )}
               >
                 {l.label}
@@ -59,8 +60,8 @@ export function Navbar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
-          <Button size="sm" variant="gold" onClick={() => openOrder()} className="relative rounded-none text-xs">
+        <div className="flex flex-none items-center gap-1 sm:gap-2">
+          <Button size="sm" variant="gold" onClick={() => openOrder()} className="relative rounded-none px-3 text-[0.68rem] sm:px-4 sm:text-xs">
             <span aria-hidden className="sm:hidden">Order</span>
             <span aria-hidden className="hidden sm:inline">Order Inquiry</span>
             <span className="sr-only">Order Inquiry</span>

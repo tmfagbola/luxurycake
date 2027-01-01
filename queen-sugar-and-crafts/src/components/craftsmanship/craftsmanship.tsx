@@ -15,11 +15,11 @@ export function Craftsmanship() {
   const hasVideo = Boolean(craft.video.videoSrc || craft.video.embedUrl);
 
   return (
-    <section id="craft" aria-labelledby="craft-title" className="bg-surface py-24 md:py-32">
+    <section id="craft" aria-labelledby="craft-title" className="bg-ivory py-24 md:py-32">
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 md:px-8 lg:grid-cols-12 lg:gap-20">
         <div className="lg:col-span-6">
           <p className="font-script text-4xl text-accent-strong md:text-5xl">{craft.eyebrow}</p>
-          <h2 id="craft-title" className="mt-2 text-3xl font-semibold uppercase leading-snug tracking-[0.14em] md:text-4xl">
+          <h2 id="craft-title" className="mt-2 font-display text-3xl uppercase leading-snug tracking-[0.1em] md:text-4xl">
             {craft.heading}
           </h2>
           <div aria-hidden className="mt-6 flex items-center gap-3">
@@ -37,7 +37,7 @@ export function Craftsmanship() {
                     <Icon className="h-5 w-5" aria-hidden />
                   </span>
                   <div>
-                    <h3 className="text-sm font-semibold uppercase tracking-[0.18em]">{p.title}</h3>
+                    <h3 className="font-display text-sm uppercase tracking-[0.2em]">{p.title}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-foreground/75">{p.text}</p>
                   </div>
                 </li>

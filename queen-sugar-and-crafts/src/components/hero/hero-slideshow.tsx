@@ -13,94 +13,116 @@ export interface Slide {
   alt: string;
 }
 
-interface HeroSlideshowProps {
-  slides: readonly Slide[];
-  onChange?: (index: number) => void;
-}
+const INTERVAL_MS = 6000;
 
-const INTERVAL_MS = 6500;
-
-/** Cross-fading photo slideshow with a slow zoom, dots, and a pause button. */
-export function HeroSlideshow({ slides, onChange }: HeroSlideshowProps) {
+/** Slideshow state: current index, pause, and whether it is auto-advancing. */
+export function useSlideshow(count: number) {
   const reduced = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const running = !paused && !reduced && slides.length > 1;
+  const running = !paused && !reduced && count > 1;
 
   useEffect(() => {
     if (!running) return;
-    const id = setInterval(() => {
-      setIndex((i) => (i + 1) % slides.length);
-    }, INTERVAL_MS);
+    const id = setInterval(() => setIndex((i) => (i + 1) % count), INTERVAL_MS);
     return () => clearInterval(id);
-  }, [running, slides.length]);
+  }, [running, count]);
 
-  useEffect(() => {
-    onChange?.(index);
-  }, [index, onChange]);
+  return { index, setIndex, paused, setPaused, running, reduced };
+}
 
+/** Cross-fading images with a slow zoom. Place inside a positioned, clipped container. */
+export function SlideImages({
+  slides,
+  index,
+  running,
+  sizes,
+}: {
+  slides: readonly Slide[];
+  index: number;
+  running: boolean;
+  sizes: string;
+}) {
   return (
-    <>
-      <div className="absolute inset-0">
-        {slides.map((s, i) => (
-          <div
-            key={s.image}
-            aria-hidden={i !== index}
-            className={cn(
-              "absolute inset-0 transition-opacity duration-[1400ms] ease-in-out",
-              i === index ? "opacity-100" : "opacity-0",
-            )}
-          >
-            <div className={cn("absolute inset-0", i === index && running && "animate-kenburns")}>
-              <Image
-                src={s.image}
-                alt={i === index ? s.alt : ""}
-                fill
-                sizes="100vw"
-                quality={85}
-                preload={i === 0}
-                loading={i === 0 ? "eager" : undefined}
-                fetchPriority={i === 0 ? "high" : undefined}
-                style={{ objectPosition: s.position }}
-                className="object-cover"
-              />
-            </div>
+    <div className="absolute inset-0">
+      {slides.map((s, i) => (
+        <div
+          key={s.image}
+          aria-hidden={i !== index}
+          className={cn(
+            "absolute inset-0 transition-opacity duration-[1400ms] ease-in-out",
+            i === index ? "opacity-100" : "opacity-0",
+          )}
+        >
+          <div className={cn("absolute inset-0", i === index && running && "animate-kenburns")}>
+            <Image
+              src={s.image}
+              alt={i === index ? s.alt : ""}
+              fill
+              sizes={sizes}
+              quality={85}
+              preload={i === 0}
+              loading={i === 0 ? "eager" : undefined}
+              fetchPriority={i === 0 ? "high" : undefined}
+              style={{ objectPosition: s.position }}
+              className="object-cover"
+            />
           </div>
-        ))}
-      </div>
-
-      {slides.length > 1 ? (
-        <div className="absolute bottom-6 right-5 z-20 flex items-center gap-3 md:right-8">
-          <ul className="flex items-center gap-2" aria-label="Choose a photo">
-            {slides.map((s, i) => (
-              <li key={s.image}>
-                <button
-                  type="button"
-                  onClick={() => setIndex(i)}
-                  aria-label={`Show photo ${i + 1} of ${slides.length}`}
-                  aria-current={i === index}
-                  className="flex h-8 w-8 items-center justify-center"
-                >
-                  <span
-                    className={cn(
-                      "block h-2.5 w-2.5 rotate-45 border border-gold transition-colors",
-                      i === index ? "bg-gold" : "bg-transparent",
-                    )}
-                  />
-                </button>
-              </li>
-            ))}
-          </ul>
-          <button
-            type="button"
-            onClick={() => setPaused((p) => !p)}
-            aria-label={paused ? "Play slideshow" : "Pause slideshow"}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-background/70 text-foreground backdrop-blur hover:bg-background"
-          >
-            {paused || reduced ? <Play className="h-4 w-4" aria-hidden /> : <Pause className="h-4 w-4" aria-hidden />}
-          </button>
         </div>
-      ) : null}
-    </>
+      ))}
+    </div>
+  );
+}
+
+/** Diamond dots and a pause button. */
+export function SlideControls({
+  count,
+  index,
+  setIndex,
+  paused,
+  setPaused,
+  reduced,
+  className,
+}: {
+  count: number;
+  index: number;
+  setIndex: (i: number) => void;
+  paused: boolean;
+  setPaused: (fn: (p: boolean) => boolean) => void;
+  reduced: boolean;
+  className?: string;
+}) {
+  if (count < 2) return null;
+  return (
+    <div className={cn("flex items-center justify-center gap-2", className)}>
+      <ul className="flex items-center gap-1" aria-label="Choose a photo">
+        {Array.from({ length: count }, (_, i) => (
+          <li key={i}>
+            <button
+              type="button"
+              onClick={() => setIndex(i)}
+              aria-label={`Show photo ${i + 1} of ${count}`}
+              aria-current={i === index}
+              className="flex h-9 w-9 items-center justify-center"
+            >
+              <span
+                className={cn(
+                  "block rotate-45 border border-gold transition-all duration-500",
+                  i === index ? "h-3 w-3 bg-gold" : "h-2 w-2 bg-transparent",
+                )}
+              />
+            </button>
+          </li>
+        ))}
+      </ul>
+      <button
+        type="button"
+        onClick={() => setPaused((p) => !p)}
+        aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+        className="inline-flex h-9 w-9 items-center justify-center text-gold/80 hover:text-gold"
+      >
+        {paused || reduced ? <Play className="h-4 w-4" aria-hidden /> : <Pause className="h-4 w-4" aria-hidden />}
+      </button>
+    </div>
   );
 }

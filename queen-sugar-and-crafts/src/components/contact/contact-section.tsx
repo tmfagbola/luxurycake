@@ -38,11 +38,12 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+    <section id="contact" aria-labelledby="contact-title" className="bg-ivory">
+      <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
       <div className="grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <p className="font-script text-4xl text-accent-strong md:text-5xl">get in touch</p>
-          <h2 id="contact-title" className="mt-2 text-3xl font-semibold uppercase leading-snug tracking-[0.14em] md:text-4xl">
+          <h2 id="contact-title" className="mt-2 font-display text-3xl uppercase leading-snug tracking-[0.1em] md:text-4xl">
             Let&rsquo;s talk about your cake
           </h2>
           <div aria-hidden className="mt-6 flex items-center gap-3">
@@ -78,7 +79,7 @@ export function ContactSection() {
           </p>
         </div>
 
-        <div className="border border-line bg-white/60 p-6 md:p-10 lg:col-span-7">
+        <div className="border border-gold/30 bg-white/70 shadow-[0_20px_60px_-30px_rgba(44,34,30,0.35)] p-6 md:p-10 lg:col-span-7">
           {sent ? (
             <div role="status" className="flex flex-col items-center py-10 text-center">
               <CheckCircle2 className="h-12 w-12 text-gold" aria-hidden />
@@ -136,6 +137,7 @@ export function ContactSection() {
             </form>
           )}
         </div>
+      </div>
       </div>
     </section>
   );

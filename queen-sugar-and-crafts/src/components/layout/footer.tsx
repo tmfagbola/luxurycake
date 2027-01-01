@@ -1,14 +1,15 @@
-import { Clock, Crown, MapPin } from "lucide-react";
+import { Clock, MapPin } from "lucide-react";
+import { CrownMark } from "@/components/ui/crown-mark";
 import { siteConfig } from "@/data/site";
 import { WhatsAppChatButton } from "./whatsapp-chat-button";
 
 export function Footer() {
   return (
-    <footer className="theme-dark border-t border-line bg-background">
+    <footer className="theme-dark bg-royal border-t border-gold/30">
       <div className="mx-auto max-w-7xl px-5 py-16 text-center md:px-8">
-        <Crown className="mx-auto h-8 w-8 text-gold" strokeWidth={1.2} aria-hidden />
+        <CrownMark className="mx-auto h-10 w-16" />
         <p className="mt-3 font-script text-3xl text-gold">eat what you love</p>
-        <p className="mt-1 text-sm font-semibold uppercase tracking-[0.3em]">{siteConfig.name}</p>
+        <p className="mt-1 font-display text-sm uppercase tracking-[0.3em]">{siteConfig.name}</p>
         <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-foreground/75">{siteConfig.tagline}</p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">

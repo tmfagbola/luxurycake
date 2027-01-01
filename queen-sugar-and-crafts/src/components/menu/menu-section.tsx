@@ -11,7 +11,7 @@ import { useOrderStore } from "@/store/order-store";
 function Column({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h3 className="text-sm font-semibold uppercase tracking-[0.25em] text-gold">{title}</h3>
+      <h3 className="font-display text-sm uppercase tracking-[0.25em] text-gold">{title}</h3>
       <ul className="mt-6 space-y-4">{children}</ul>
     </div>
   );
@@ -34,7 +34,7 @@ export function MenuSection() {
       <div className="mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-32">
         <Reveal className="text-center">
           <p className="font-script text-4xl text-gold md:text-5xl">{menu.script}</p>
-          <h2 id="menu-title" className="mt-2 text-3xl font-semibold uppercase tracking-[0.18em] md:text-5xl">
+          <h2 id="menu-title" className="mt-2 font-display text-3xl uppercase tracking-[0.12em] md:text-5xl">
             {menu.heading}
           </h2>
           <Ornament className="mt-6" />
@@ -45,7 +45,7 @@ export function MenuSection() {
           <Column title="Sizes">
             {SIZES.map((s) => (
               <li key={s.id} className="flex items-baseline gap-2">
-                <span className="font-medium">{s.label}</span>
+                <span className="font-serif text-xl">{s.label}</span>
                 <span aria-hidden className="flex-1 border-b border-dotted border-foreground/40" />
                 <span className="whitespace-nowrap text-sm text-foreground/80">{s.servings}</span>
               </li>
@@ -56,7 +56,7 @@ export function MenuSection() {
             {SPONGES.map((s) => (
               <li key={s.id} className="flex gap-3">
                 <Diamond />
-                <span>{s.label}</span>
+                <span className="font-serif text-xl">{s.label}</span>
               </li>
             ))}
           </Column>
@@ -66,7 +66,7 @@ export function MenuSection() {
               {FILLINGS.map((f) => (
                 <li key={f.id} className="flex gap-3">
                   <Diamond />
-                  <span>{f.label}</span>
+                  <span className="font-serif text-xl">{f.label}</span>
                 </li>
               ))}
             </Column>
@@ -74,7 +74,7 @@ export function MenuSection() {
               {FINISHES.map((f) => (
                 <li key={f.id} className="flex gap-3">
                   <Diamond />
-                  <span>{f.label}</span>
+                  <span className="font-serif text-xl">{f.label}</span>
                 </li>
               ))}
             </Column>

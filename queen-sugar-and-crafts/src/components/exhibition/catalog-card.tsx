@@ -4,18 +4,10 @@ import Image from "next/image";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Play } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { categories } from "@/data/catalog";
 import { useHoverCapable } from "@/hooks/use-reduced-motion";
 import { priceLine } from "@/lib/format";
-import { cn } from "@/lib/utils";
-import type { CardAspect, CatalogItem } from "@/types/catalog";
-
-const aspectClass: Record<CardAspect, string> = {
-  portrait: "aspect-[4/5]",
-  square: "aspect-square",
-  landscape: "aspect-[4/3]",
-};
+import type { CatalogItem } from "@/types/catalog";
 
 interface CatalogCardProps {
   item: CatalogItem;
@@ -24,6 +16,7 @@ interface CatalogCardProps {
   onInquire: (item: CatalogItem) => void;
 }
 
+/** Gallery card: uniform 4:5 photo in a gold frame that draws in on hover, centered caption below. */
 export function CatalogCard({ item, index, onOpen, onInquire }: CatalogCardProps) {
   const hoverCapable = useHoverCapable();
   const [hovering, setHovering] = useState(false);
@@ -37,11 +30,11 @@ export function CatalogCard({ item, index, onOpen, onInquire }: CatalogCardProps
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -60px 0px" }}
-      transition={{ duration: 0.6, delay: Math.min(index, 5) * 0.06, ease: [0.22, 1, 0.36, 1] }}
-      className="mb-8 break-inside-avoid"
+      transition={{ duration: 0.8, delay: (index % 3) * 0.12, ease: [0.22, 1, 0.36, 1] }}
+      className="group"
     >
       <button
         type="button"
@@ -51,13 +44,10 @@ export function CatalogCard({ item, index, onOpen, onInquire }: CatalogCardProps
         onFocus={() => setHovering(true)}
         onBlur={() => setHovering(false)}
         aria-label={`View ${item.title}${item.type === "video" ? " (video)" : ""}`}
-        className={cn(
-          "group relative block w-full overflow-hidden rounded-2xl bg-surface shadow-md shadow-foreground/10",
-          aspectClass[item.aspect],
-        )}
+        className="relative block aspect-[4/5] w-full overflow-hidden bg-surface shadow-[0_20px_50px_-25px_rgba(0,0,0,0.9)]"
       >
         {imageFailed ? (
-          <span className="absolute inset-0 flex items-center justify-center bg-surface p-6 text-center font-serif text-xl text-foreground/70">
+          <span className="absolute inset-0 flex items-center justify-center p-6 text-center font-serif text-2xl text-foreground/70">
             {item.title}
           </span>
         ) : (
@@ -66,9 +56,9 @@ export function CatalogCard({ item, index, onOpen, onInquire }: CatalogCardProps
             alt={item.alt}
             fill
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            quality={75}
+            quality={80}
             onError={() => setImageFailed(true)}
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 group-focus-visible:scale-105"
+            className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110 group-focus-visible:scale-110"
           />
         )}
 
@@ -87,27 +77,43 @@ export function CatalogCard({ item, index, onOpen, onInquire }: CatalogCardProps
           />
         ) : null}
 
+        <span
+          aria-hidden
+          className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100 group-focus-visible:opacity-100"
+        />
+        <span
+          aria-hidden
+          className="absolute inset-6 border border-gold/0 transition-all duration-700 group-hover:inset-4 group-hover:border-gold/80 group-focus-visible:inset-4 group-focus-visible:border-gold/80"
+        />
+        <span
+          aria-hidden
+          className="absolute inset-x-0 bottom-10 translate-y-3 text-center font-display text-xs uppercase tracking-[0.35em] text-white opacity-0 transition-all duration-700 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+        >
+          View design
+        </span>
+
         {item.type === "video" ? (
-          <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-foreground/80 px-3 py-1.5 text-xs font-medium text-background backdrop-blur">
+          <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 bg-black/70 px-3 py-1.5 font-display text-[0.65rem] uppercase tracking-[0.2em] text-white">
             <Play className="h-3 w-3 fill-current" aria-hidden /> Video
           </span>
         ) : null}
-        <span aria-hidden className="pointer-events-none absolute inset-2 rounded-xl border border-gold/0 transition-colors duration-500 group-hover:border-gold/70" />
       </button>
 
-      <div className="px-1 pt-4">
+      <div className="px-2 pt-6 text-center">
         {categoryLabel ? (
-          <p className="text-xs uppercase tracking-[0.18em] text-accent-strong">{categoryLabel}</p>
+          <p className="font-display text-[0.65rem] uppercase tracking-[0.3em] text-gold">{categoryLabel}</p>
         ) : null}
-        <h3 className="mt-1 font-serif text-2xl leading-tight">{item.title}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-foreground/75">{item.description}</p>
-        <p className="mt-3 text-sm">
-          <span className="font-semibold">{priceLine(item)}</span>
-        </p>
-        <Button variant="secondary" size="sm" className="mt-4" onClick={() => onInquire(item)}>
+        <h3 className="mt-2 font-serif text-[1.7rem] leading-tight">{item.title}</h3>
+        <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-foreground/70">{item.description}</p>
+        <p className="mt-3 font-serif text-base italic text-foreground/80">{priceLine(item)}</p>
+        <button
+          type="button"
+          onClick={() => onInquire(item)}
+          className="mt-4 inline-flex min-h-11 items-center border-b border-gold/60 pb-1 font-display text-[0.7rem] uppercase tracking-[0.25em] text-gold transition-colors hover:border-gold hover:text-foreground"
+        >
           Inquire About This Design
           <span className="sr-only">: {item.title}</span>
-        </Button>
+        </button>
       </div>
     </motion.article>
   );

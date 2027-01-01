@@ -228,3 +228,13 @@ Acceptance criteria:
 1. WHEN `NEXT_PUBLIC_FORMSPREE_ENDPOINT` is missing, invalid, or the `.env.example` placeholder, the email button SHALL stay visible but disabled, with a note that the email form is not set up yet, and WhatsApp SHALL remain fully usable.
 2. In that case the Contact Us form SHALL also offer "Send via WhatsApp" (same consent checkbox), next to the disabled email button.
 3. The Privacy Notice SHALL mention Formspree only when it is configured.
+
+### R18. Royal Luxury Redesign
+
+Acceptance criteria:
+1. Typography SHALL use Cinzel (classical capitals) for headings, navigation and buttons, Cormorant Garamond for titles and editorial text, Pinyon Script for flourishes, and Plus Jakarta Sans for body text. This replaces Playfair Display from R8.
+2. Dark sections SHALL use a deep espresso background with a soft gold glow and a faint gold diamond lattice (`.bg-royal`); light sections SHALL use warm ivory with a fine gold lattice (`.bg-ivory`).
+3. The brand name in the hero SHALL use metallic gold-foil text with a slow light sweep (disabled under reduced motion), under a gold crown emblem.
+4. The hero SHALL show photos inside a gold double-framed arch (not stretched full-screen), with a staggered entrance animation.
+5. Gold buttons SHALL use a metallic gradient with a light sheen on hover.
+6. Gallery cards SHALL use a uniform 4:5 crop with square corners, a gold frame that draws in on hover, and a centered caption; the grid SHALL show 9 designs first with a "View all" button. This replaces the masonry layout in R2.3. Filter tabs SHALL be gold-underlined capitals.
