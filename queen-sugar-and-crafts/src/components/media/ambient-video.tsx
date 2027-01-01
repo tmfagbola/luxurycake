@@ -89,7 +89,9 @@ export function AmbientVideo({
         alt={posterAlt}
         fill
         sizes={sizes}
-        priority={priority}
+        preload={priority}
+        loading={priority ? "eager" : undefined}
+        fetchPriority={priority ? "high" : undefined}
         quality={85}
         style={{ objectPosition: posterPosition }}
         className="object-cover"

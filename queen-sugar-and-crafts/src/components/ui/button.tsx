@@ -7,10 +7,12 @@ type Size = "sm" | "md" | "lg" | "icon";
 
 const variants: Record<Variant, string> = {
   primary: "bg-foreground text-background hover:bg-foreground/90",
-  secondary: "border border-foreground/30 bg-transparent text-foreground hover:bg-foreground/5",
+  secondary: "border border-foreground/30 bg-transparent text-foreground hover:border-gold hover:text-gold",
   ghost: "bg-transparent text-foreground hover:bg-foreground/5",
   light: "bg-background text-foreground hover:bg-background/90",
-  gold: "bg-gold font-semibold uppercase tracking-[0.16em] text-[#2C221E] hover:bg-[#d4a91f]",
+  gold:
+    "relative isolate overflow-hidden bg-[linear-gradient(135deg,#a47a1e_0%,#e3c56f_42%,#c9a03a_58%,#8f6b1c_100%)] font-display font-semibold uppercase tracking-[0.2em] text-[#1a120e] shadow-[0_8px_30px_-10px_rgba(197,155,39,0.6)] " +
+    "before:absolute before:inset-0 before:-z-10 before:-translate-x-full before:bg-[linear-gradient(110deg,transparent_30%,rgba(255,255,255,0.55)_50%,transparent_70%)] before:transition-transform before:duration-700 hover:before:translate-x-full",
 };
 
 const sizes: Record<Size, string> = {
@@ -36,7 +38,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
       ref={ref}
       type={asChild ? undefined : (type ?? "button")}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-wide transition-colors",
+        "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium tracking-wide transition-colors",
         "disabled:pointer-events-none disabled:opacity-50",
         variants[variant],
         sizes[size],

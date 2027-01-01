@@ -4,7 +4,9 @@ import Image from "next/image";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/data/site";
+import { useOrderStore } from "@/store/order-store";
 
 /** Full-bleed photo band with a gentle parallax and a script quote. */
 export function QuoteBand() {
@@ -13,6 +15,7 @@ export function QuoteBand() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
   const { band } = siteConfig;
+  const openOrder = useOrderStore((s) => s.openOrder);
 
   return (
     <section ref={ref} aria-label="Our promise" className="theme-dark relative flex h-[70svh] min-h-[22rem] items-center justify-center overflow-hidden bg-background">
@@ -25,6 +28,9 @@ export function QuoteBand() {
         <p className="mx-auto mt-4 max-w-xl text-sm uppercase leading-relaxed tracking-[0.25em] text-foreground md:text-base">
           {band.quote}
         </p>
+        <Button variant="gold" size="lg" className="mt-8 rounded-none" onClick={() => openOrder()}>
+          Request Custom Order
+        </Button>
       </div>
     </section>
   );

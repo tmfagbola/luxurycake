@@ -15,7 +15,8 @@ const items: { filter: Filter; icon: LucideIcon; title: string; text: string }[]
 export function Specialties() {
   const setFilter = useUiStore((s) => s.setFilter);
   return (
-    <section id="specialties" aria-labelledby="specialties-title" className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
+    <section id="specialties" aria-labelledby="specialties-title" className="bg-ivory">
+      <div className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
       <h2 id="specialties-title" className="sr-only">
         Our specialties
       </h2>
@@ -27,8 +28,10 @@ export function Specialties() {
               onClick={() => setFilter(filter)}
               className="group mx-auto flex max-w-[16rem] flex-col items-center"
             >
-              <Icon className="h-14 w-14 text-gold transition-transform duration-500 group-hover:-translate-y-1" strokeWidth={0.9} aria-hidden />
-              <span className="mt-6 text-sm font-semibold uppercase tracking-[0.2em]">{title}</span>
+              <span className="flex h-20 w-20 rotate-45 items-center justify-center border border-gold/60 transition-all duration-500 group-hover:border-gold group-hover:bg-gold/10">
+                <Icon className="h-9 w-9 -rotate-45 text-gold" strokeWidth={1} aria-hidden />
+              </span>
+              <span className="mt-10 font-display text-sm uppercase tracking-[0.2em]">{title}</span>
               <span className="mt-3 text-sm leading-relaxed text-foreground/75">{text}</span>
               <span className="mt-4 text-xs uppercase tracking-[0.2em] text-accent-strong opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                 View designs
@@ -38,6 +41,7 @@ export function Specialties() {
         ))}
       </ul>
       <Ornament className="mt-16" />
+      </div>
     </section>
   );
 }

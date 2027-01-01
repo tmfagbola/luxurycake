@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/dialog";
@@ -8,6 +8,7 @@ import { getItem } from "@/data/catalog";
 import { buildFormspreePayload, buildOrderMessage } from "@/lib/order-message";
 import { inquirySchema } from "@/lib/schemas";
 import { REVIEW_STEP, useOrderStore } from "@/store/order-store";
+import { ConsentCheckbox, PrivacyLink } from "./consent-checkbox";
 import { Confirmation } from "./confirmation";
 import { OrderSummary } from "./order-summary";
 import { StepDetails } from "./step-details";
@@ -26,6 +27,8 @@ export function OrderDrawer() {
   const draft = useOrderStore((s) => s.draft);
   const { close, setStep, reset, completeEmail, markWhatsAppSent } = useOrderStore.getState();
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const [consent, setConsent] = useState(false);
+  const [consentError, setConsentError] = useState(false);
 
   // Move focus to the step heading when the step changes, so keyboard and screen reader users land at the top.
   useEffect(() => {
@@ -38,6 +41,10 @@ export function OrderDrawer() {
 
   function prepare(): PreparedSubmission | null {
     if (!parsed.success) return null;
+    if (!consent) {
+      setConsentError(true);
+      return null;
+    }
     const item = getItem(parsed.data.referenceItemId);
     return {
       message: buildOrderMessage(parsed.data, item),
@@ -86,10 +93,27 @@ export function OrderDrawer() {
                 No payment is taken online. We will confirm your quote and payment details with you. You can
                 attach inspiration photos in the WhatsApp chat.
               </p>
+              <ConsentCheckbox
+                id="order-consent"
+                checked={consent}
+                onChange={(e) => {
+                  setConsent(e.target.checked);
+                  if (e.target.checked) setConsentError(false);
+                }}
+                error={consentError ? "Please tick the box to send your inquiry" : undefined}
+              >
+                I agree that Queen Sugar and Crafts may use the details I have given, including any allergy and
+                dietary information, to reply to my inquiry and prepare my order, as explained in the{" "}
+                <PrivacyLink />. I understand this is an inquiry, and my order is not confirmed until Queen Sugar and
+                Crafts confirms the details, price and availability.
+              </ConsentCheckbox>
               <SubmitActions
                 prepare={prepare}
                 onWhatsAppOpened={markWhatsAppSent}
-                onEmailSent={completeEmail}
+                onEmailSent={() => {
+                  setConsent(false);
+                  completeEmail();
+                }}
               />
               {completedVia === "whatsapp" ? (
                 <div role="status" className="rounded-xl border border-gold/50 bg-surface p-4 text-sm">

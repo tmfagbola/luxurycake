@@ -111,7 +111,16 @@ export function stripWhatsAppMarkup(message: string): string {
 
 export type FormspreePayload = Record<string, string>;
 
-export function buildFormspreePayload(order: InquiryOrder, item: CatalogItem | undefined): FormspreePayload {
+/** Wording recorded with each submission as proof of what the customer agreed to. */
+export const ORDER_CONSENT_RECORD =
+  "Agreed to the Privacy Notice, to use of allergy and dietary information, and that this is an enquiry, not a confirmed order";
+export const CONTACT_CONSENT_RECORD = "Agreed to the Privacy Notice";
+
+export function buildFormspreePayload(
+  order: InquiryOrder,
+  item: CatalogItem | undefined,
+  now: Date = new Date(),
+): FormspreePayload {
   const payload: FormspreePayload = {
     _subject: `New cake inquiry: ${labelOf(OCCASIONS, order.occasion)}, ${formatShortDate(order.eventDate)}`,
     occasion: labelOf(OCCASIONS, order.occasion),
@@ -133,13 +142,15 @@ export function buildFormspreePayload(order: InquiryOrder, item: CatalogItem | u
     phone: order.phone,
     preferredContact: labelOf(CONTACT_METHODS, order.preferredContact),
     message: stripWhatsAppMarkup(buildOrderMessage(order, item)),
+    consent: ORDER_CONSENT_RECORD,
+    consentedAt: now.toISOString(),
     _gotcha: "",
   };
   if (order.email) payload._replyto = order.email;
   return payload;
 }
 
-export function buildContactPayload(msg: ContactMessage): FormspreePayload {
+export function buildContactPayload(msg: ContactMessage, now: Date = new Date()): FormspreePayload {
   const payload: FormspreePayload = {
     _subject: `${labelOf(CONTACT_TOPICS, msg.topic)}: message from ${msg.name}`,
     topic: labelOf(CONTACT_TOPICS, msg.topic),
@@ -147,6 +158,8 @@ export function buildContactPayload(msg: ContactMessage): FormspreePayload {
     email: msg.email,
     phone: msg.phone,
     message: msg.message.trim(),
+    consent: CONTACT_CONSENT_RECORD,
+    consentedAt: now.toISOString(),
     _gotcha: "",
   };
   if (msg.email) payload._replyto = msg.email;

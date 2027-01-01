@@ -95,6 +95,13 @@ describe("buildFormspreePayload", () => {
     expect(payload.message).toBe(stripWhatsAppMarkup(buildOrderMessage(order, ref)));
     expect(payload.message).not.toContain("*");
   });
+  it("records consent with a timestamp", () => {
+    const at = new Date("2030-01-02T03:04:05.000Z");
+    const p = buildFormspreePayload(order, ref, at);
+    expect(p.consent).toContain("Privacy Notice");
+    expect(p.consent).toContain("allergy");
+    expect(p.consentedAt).toBe("2030-01-02T03:04:05.000Z");
+  });
   it("skips _replyto without an email", () => {
     expect(buildFormspreePayload({ ...order, email: "", phone: "07123456789" }, undefined)._replyto).toBeUndefined();
   });

@@ -4,11 +4,14 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Clock, MapPin } from "lucide-react";
+import { SocialLinks } from "@/components/layout/social-links";
+import { ConsentCheckbox, PrivacyLink } from "@/components/order/consent-checkbox";
 import { SubmitActions, type PreparedSubmission } from "@/components/order/submit-actions";
 import { Field } from "@/components/ui/field";
 import { Input, Select, Textarea } from "@/components/ui/input";
 import { CONTACT_TOPICS } from "@/data/order-options";
 import { siteConfig } from "@/data/site";
+import { formspreeEndpoint } from "@/lib/env";
 import { buildContactMessage, buildContactPayload } from "@/lib/order-message";
 import { contactSchema, type ContactMessage } from "@/lib/schemas";
 
@@ -22,7 +25,7 @@ export function ContactSection() {
     formState: { errors },
   } = useForm<ContactMessage>({
     resolver: zodResolver(contactSchema),
-    defaultValues: { name: "", email: "", phone: "", topic: undefined, message: "" },
+    defaultValues: { name: "", email: "", phone: "", topic: undefined, message: "", consent: false },
   });
 
   /** Synchronous so the WhatsApp tab opens inside the click event. */
@@ -36,11 +39,12 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+    <section id="contact" aria-labelledby="contact-title" className="bg-ivory">
+      <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
       <div className="grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <p className="font-script text-4xl text-accent-strong md:text-5xl">get in touch</p>
-          <h2 id="contact-title" className="mt-2 text-3xl font-semibold uppercase leading-snug tracking-[0.14em] md:text-4xl">
+          <h2 id="contact-title" className="mt-2 font-display text-3xl uppercase leading-snug tracking-[0.1em] md:text-4xl">
             Let&rsquo;s talk about your cake
           </h2>
           <div aria-hidden className="mt-6 flex items-center gap-3">
@@ -71,12 +75,24 @@ export function ContactSection() {
             <MapPin className="mt-0.5 h-4 w-4 flex-none text-gold" aria-hidden />
             <span>
               <span className="font-medium">Pickup: </span>
-              <span className="text-foreground/75">{siteConfig.pickup.address}</span>
+              <span className="text-foreground/75">{siteConfig.pickup.address}</span>{" "}
+              <a
+                href={siteConfig.pickup.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent-strong underline underline-offset-4"
+              >
+                Map<span className="sr-only"> (opens in a new tab)</span>
+              </a>
             </span>
           </p>
+          <div className="mt-8">
+            <p className="font-display text-xs uppercase tracking-[0.25em]">Follow our work</p>
+            <SocialLinks className="mt-5 pl-1.5" />
+          </div>
         </div>
 
-        <div className="border border-line bg-white/60 p-6 md:p-10 lg:col-span-7">
+        <div className="border border-gold/30 bg-white/70 shadow-[0_20px_60px_-30px_rgba(44,34,30,0.35)] p-6 md:p-10 lg:col-span-7">
           {sent ? (
             <div role="status" className="flex flex-col items-center py-10 text-center">
               <CheckCircle2 className="h-12 w-12 text-gold" aria-hidden />
@@ -116,9 +132,14 @@ export function ContactSection() {
               <Field id="contact-message" label="Message" required error={errors.message?.message}>
                 {(aria) => <Textarea {...aria} rows={5} maxLength={1000} {...register("message")} />}
               </Field>
+              <ConsentCheckbox id="contact-consent" error={errors.consent?.message} {...register("consent")}>
+                I agree that Queen Sugar and Crafts may use the details I have given to reply to my message, as
+                explained in the <PrivacyLink />.
+              </ConsentCheckbox>
               <SubmitActions
                 prepare={prepare}
-                showWhatsApp={false}
+                // Without a Formspree form, the contact form sends its message by WhatsApp instead.
+                showWhatsApp={!formspreeEndpoint}
                 emailLabel="Send message"
                 successMessage="Thank you! Your message has been sent."
                 onEmailSent={() => {
@@ -129,6 +150,7 @@ export function ContactSection() {
             </form>
           )}
         </div>
+      </div>
       </div>
     </section>
   );

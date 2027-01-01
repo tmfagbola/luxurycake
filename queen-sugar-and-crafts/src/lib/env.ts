@@ -14,9 +14,9 @@ export function parseFormspreeEndpoint(raw: string | undefined): string | null {
   const value = raw.trim();
   try {
     const url = new URL(value);
-    return url.protocol === "https:" && url.hostname === "formspree.io" && url.pathname.length > 1
-      ? value
-      : null;
+    const valid = url.protocol === "https:" && url.hostname === "formspree.io" && url.pathname.length > 1;
+    // The example value from .env.example is not a real form.
+    return valid && !value.endsWith("your_form_id") ? value : null;
   } catch {
     return null;
   }

@@ -19,12 +19,12 @@ export function FilterTabs({ value, onChange, children }: FilterTabsProps) {
   return (
     <Tabs.Root value={value} onValueChange={(v) => onChange(v as Filter)}>
       <div className="-mx-5 overflow-x-auto px-5 pb-2 md:mx-0 md:overflow-visible md:px-0">
-        <Tabs.List aria-label="Filter the exhibition" className="flex w-max gap-2 md:w-auto md:flex-wrap md:justify-center">
+        <Tabs.List aria-label="Filter the exhibition" className="mx-auto flex w-max gap-7 md:flex-wrap md:justify-center md:gap-10">
           {options.map((o) => (
             <Tabs.Trigger
               key={o.id}
               value={o.id}
-              className="h-11 whitespace-nowrap rounded-full border border-line px-5 text-sm transition-colors hover:bg-foreground/5 data-[state=active]:border-foreground data-[state=active]:bg-foreground data-[state=active]:text-background"
+              className="relative h-11 whitespace-nowrap font-display text-xs uppercase tracking-[0.22em] text-foreground/70 transition-colors after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-center after:scale-x-0 after:bg-gold after:transition-transform after:duration-500 hover:text-foreground data-[state=active]:text-gold data-[state=active]:after:scale-x-100"
             >
               {o.label}
             </Tabs.Trigger>

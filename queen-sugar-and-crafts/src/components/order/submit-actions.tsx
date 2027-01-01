@@ -75,7 +75,7 @@ export function SubmitActions({
           </Button>
           {!whatsappNumber ? (
             <p className="text-xs text-foreground/70">
-              WhatsApp is not set up yet. Please use the email form.
+              WhatsApp is not set up yet.{formspreeEndpoint ? " Please use the email form." : ""}
             </p>
           ) : null}
         </>

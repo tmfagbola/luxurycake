@@ -26,9 +26,9 @@ describe("stepDeliverySchema", () => {
 
 describe("contactSchema", () => {
   it("accepts a valid message", () =>
-    expect(contactSchema.safeParse({ name: "Amara", email: "a@b.co", phone: "", topic: "question", message: "Hello there" }).success).toBe(true));
+    expect(contactSchema.safeParse({ name: "Amara", email: "a@b.co", phone: "", topic: "question", message: "Hello there", consent: true }).success).toBe(true));
   it("needs a contact method", () =>
-    expect(contactSchema.safeParse({ name: "Amara", email: "", phone: "", topic: "question", message: "Hello there" }).success).toBe(false));
+    expect(contactSchema.safeParse({ name: "Amara", email: "", phone: "", topic: "question", message: "Hello there", consent: true }).success).toBe(false));
 });
 
 import { priceLine } from "./format";
@@ -67,4 +67,12 @@ describe("stepDetailsSchema", () => {
 describe("contactSchema topic", () => {
   it("requires a topic", () =>
     expect(contactSchema.safeParse({ name: "Amara", email: "a@b.co", phone: "", message: "Hello there" }).success).toBe(false));
+});
+
+describe("consent", () => {
+  const base = { name: "Amara", email: "a@b.co", phone: "", topic: "question", message: "Hello there" };
+  it("is required on the contact form", () => {
+    expect(contactSchema.safeParse({ ...base, consent: false }).success).toBe(false);
+    expect(contactSchema.safeParse({ ...base, consent: true }).success).toBe(true);
+  });
 });

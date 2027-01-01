@@ -43,6 +43,9 @@ export const stepDetailsSchema = z.object({
 
 const linkSchema = z.url({ error: "Enter a full link starting with https://" });
 
+/** Must be ticked. Used by the order review screen and the contact form. */
+export const consentSchema = z.boolean().refine((v) => v === true, "Please tick the box to continue");
+
 export const stepInspirationSchema = z.object({
   referenceItemId: z.string().optional(),
   referenceLinks: z.array(linkSchema).max(5, "Up to 5 links"),
@@ -100,6 +103,7 @@ export const contactSchema = z
     phone: optionalOr(phoneSchema),
     topic: z.enum(CONTACT_TOPIC_IDS, { error: "Please choose a topic" }),
     message: z.string().trim().min(5, "Please write a short message").max(1000),
+    consent: consentSchema,
   })
   .superRefine((v, ctx) => {
     if (!v.email && !v.phone) {

@@ -20,3 +20,8 @@ describe("parseFormspreeEndpoint", () => {
     expect(parseFormspreeEndpoint("https://formspree.io/")).toBeNull();
   });
 });
+
+describe("placeholder endpoint", () => {
+  it("rejects the example value from .env.example", () =>
+    expect(parseFormspreeEndpoint("https://formspree.io/f/your_form_id")).toBeNull());
+});

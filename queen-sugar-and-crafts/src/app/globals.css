@@ -21,15 +21,16 @@
   --color-gold: var(--gold);
   --color-line: var(--border);
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-display: var(--font-cinzel), ui-serif, Georgia, serif;
   --font-script: var(--font-pinyon), cursive;
 }
 
 /* Cinematic dark sections: tokens are re-pointed, so every component adapts automatically. */
 .theme-dark {
-  --background: #1d1512;
-  --foreground: #faf7f2;
-  --surface: #2b201b;
+  --background: #140e0c;
+  --foreground: #f6efe4;
+  --surface: #241915;
   --accent-strong: #e2ab9f;
   --border: rgb(250 247 242 / 0.16);
   color: var(--foreground);
@@ -52,7 +53,58 @@ body {
   border-radius: 2px;
 }
 
+/* Metallic gold foil text with a slow light sweep. */
+.text-gold-foil {
+  background-image: linear-gradient(
+    100deg,
+    #9a7420 0%,
+    #d8b45c 20%,
+    #fff0c2 32%,
+    #c9a03a 46%,
+    #8e6a1b 62%,
+    #e6c873 80%,
+    #a57c22 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: foil 7s linear infinite;
+}
+
+@keyframes foil {
+  to { background-position: -220% center; }
+}
+
+/* Deep background with a soft warm glow and a faint gold lattice. */
+.bg-royal {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(ellipse 60% 50% at 70% 35%, rgb(197 155 39 / 0.14), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 10% 90%, rgb(200 138 126 / 0.08), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M28 4 L52 28 L28 52 L4 28 Z' fill='none' stroke='%23C59B27' stroke-opacity='0.07'/%3E%3Ccircle cx='28' cy='28' r='1.2' fill='%23C59B27' fill-opacity='0.12'/%3E%3C/svg%3E");
+}
+
+/* Warm cream with a fine gold lattice, for light sections. */
+.bg-ivory {
+  background-color: #f7f1e7;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M28 4 L52 28 L28 52 L4 28 Z' fill='none' stroke='%23C59B27' stroke-opacity='0.09'/%3E%3C/svg%3E");
+}
+
+@keyframes kenburns {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.13); }
+}
+
+.animate-kenburns {
+  animation: kenburns 9s ease-out forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .animate-kenburns,
+  .text-gold-foil {
+    animation: none;
+  }
   html {
     scroll-behavior: auto;
   }

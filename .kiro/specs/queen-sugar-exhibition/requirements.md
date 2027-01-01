@@ -198,3 +198,43 @@ Acceptance criteria:
 4. Option lists (occasions, sizes, sponges, fillings, finishes, budgets, allergies, contact topics) SHALL live in `src/data/order-options.ts` so the owner can edit them.
 5. The Contact Us form SHALL be email-only (Formspree). It SHALL collect name, email or phone (at least one), a required topic (quote, general question, existing order, events, feedback) and a message, and SHALL show a single "Send message" button. This replaces R12.11 for the contact form.
 6. Catalog price and servings SHALL be optional. Items without them SHALL show "Price on request".
+
+### R15. Consent, Privacy and Copyright
+
+Acceptance criteria:
+1. The order review screen SHALL show a required, unticked consent checkbox above the submit buttons. Both "Send via WhatsApp" and "Submit via Email Form" SHALL do nothing and show an error until it is ticked. The wording SHALL cover use of the details (including allergy and dietary information, which is health data and needs explicit consent), a link to the Privacy Notice, and that the order is an inquiry until the bakery confirms details, price and availability.
+2. The Contact Us form SHALL have a required consent checkbox linking to the Privacy Notice.
+3. Each Formspree submission SHALL include `consent` (the wording agreed to) and `consentedAt` (ISO timestamp) as a record of consent.
+4. A `/privacy` page SHALL provide a UK GDPR Privacy Notice: controller, data collected, purposes and lawful basis, recipients (Formspree, WhatsApp/Meta, Vercel), international transfers, retention, rights, ICO complaints, children, and copyright. Controller name, contact email, postal address, retention period and date SHALL come from `siteConfig.legal`.
+5. The footer SHALL show a copyright line, a statement that photographs, videos, designs and text may not be reused without written permission, and a link to the Privacy Notice.
+6. Navigation links SHALL work from `/privacy` (they point to `/#section`).
+7. The Privacy Notice is a template and SHALL be reviewed by the owner (and ideally a professional) before launch.
+
+### R16. Design Polish (Dolcino reference, round 2)
+
+Acceptance criteria:
+1. When there is no hero video, the hero SHALL be a cross-fading photo slideshow (3 photos) with a slow zoom, a per-slide eyebrow line, diamond dot controls and a pause button. It SHALL not auto-advance or zoom under reduced motion. A hero video, when configured, takes precedence.
+2. The navbar SHALL be transparent over the hero and become a dark glass bar after scrolling; on inner pages it SHALL always be solid.
+3. A vertical gold "Request Custom Order" tab SHALL sit on the right edge on desktop and hide while the order drawer is open.
+4. A "Cake Menu" section (nav: Menu) SHALL list sizes with servings (dotted leaders), sponges, fillings and finishes from `order-options.ts` over a dark photo, with a "Build Your Cake" button that opens the order drawer. It SHALL not show invented prices.
+5. The photo strip SHALL be a swipeable full-bleed carousel of up to 12 photos (one from each category in turn) with diamond arrow buttons and dot indicators; each photo links to its category in the exhibition.
+6. The photo band SHALL include a "Request Custom Order" button.
+7. Section headings SHALL reveal on scroll, honoring reduced motion.
+8. `next/image` SHALL use `preload` (Next 16) instead of the deprecated `priority`.
+
+### R17. Working Without Formspree
+
+Acceptance criteria:
+1. WHEN `NEXT_PUBLIC_FORMSPREE_ENDPOINT` is missing, invalid, or the `.env.example` placeholder, the email button SHALL stay visible but disabled, with a note that the email form is not set up yet, and WhatsApp SHALL remain fully usable.
+2. In that case the Contact Us form SHALL also offer "Send via WhatsApp" (same consent checkbox), next to the disabled email button.
+3. The Privacy Notice SHALL mention Formspree only when it is configured.
+
+### R18. Royal Luxury Redesign
+
+Acceptance criteria:
+1. Typography SHALL use Cinzel (classical capitals) for headings, navigation and buttons, Cormorant Garamond for titles and editorial text, Pinyon Script for flourishes, and Plus Jakarta Sans for body text. This replaces Playfair Display from R8.
+2. Dark sections SHALL use a deep espresso background with a soft gold glow and a faint gold diamond lattice (`.bg-royal`); light sections SHALL use warm ivory with a fine gold lattice (`.bg-ivory`).
+3. The brand name in the hero SHALL use metallic gold-foil text with a slow light sweep (disabled under reduced motion), under a gold crown emblem.
+4. The hero SHALL show photos inside a gold double-framed arch (not stretched full-screen), with a staggered entrance animation.
+5. Gold buttons SHALL use a metallic gradient with a light sheen on hover.
+6. Gallery cards SHALL use a uniform 4:5 crop with square corners, a gold frame that draws in on hover, and a centered caption; the grid SHALL show 9 designs first with a "View all" button. This replaces the masonry layout in R2.3. Filter tabs SHALL be gold-underlined capitals.
