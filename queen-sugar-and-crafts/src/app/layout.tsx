@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Pinyon_Script, Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import { Toaster } from "sonner";
 import { Footer } from "@/components/layout/footer";
+import { FloatingOrderTab } from "@/components/layout/floating-order-tab";
 import { Navbar } from "@/components/layout/navbar";
 import { Providers } from "@/components/layout/providers";
 import { SkipLink } from "@/components/layout/skip-link";
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Navbar />
           <main id="main">{children}</main>
           <Footer />
+          <FloatingOrderTab />
           <OrderDrawer />
           <Toaster position="top-center" richColors closeButton />
         </Providers>

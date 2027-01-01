@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Ornament } from "@/components/ui/ornament";
+import { Reveal } from "@/components/ui/reveal";
 import { useUiStore } from "@/store/ui-store";
 import { catalog } from "@/data/catalog";
 import { useOrderStore } from "@/store/order-store";
@@ -29,6 +30,7 @@ export function Exhibition() {
   return (
     <section id="exhibition" aria-labelledby="exhibition-title" className="theme-dark bg-background">
       <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+      <Reveal>
       <header className="mx-auto max-w-2xl text-center">
         <p className="font-script text-4xl text-gold md:text-5xl">the exhibition</p>
         <h2 id="exhibition-title" className="mt-2 text-3xl font-semibold uppercase tracking-[0.18em] md:text-5xl">
@@ -39,6 +41,7 @@ export function Exhibition() {
           A small selection of recent work. Every piece is made to order, so yours will be one of a kind.
         </p>
       </header>
+      </Reveal>
 
       <div className="mt-12">
         <FilterTabs value={filter} onChange={setFilter}>

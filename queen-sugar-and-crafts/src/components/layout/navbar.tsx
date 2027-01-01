@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { Crown, Menu } from "lucide-react";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -18,9 +19,23 @@ export function Navbar() {
   const openOrder = useOrderStore((s) => s.openOrder);
   const hasDraft = useOrderStore((s) => Object.keys(s.draft).length > 0);
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  // Transparent over the hero, solid glass after scrolling and on inner pages.
+  const solid = scrolled || pathname !== "/";
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="theme-dark fixed inset-x-0 top-0 z-40 border-b border-line bg-background/55 backdrop-blur-md">
+    <header className={cn(
+        "theme-dark fixed inset-x-0 top-0 z-40 border-b transition-colors duration-500",
+        solid ? "border-line bg-background/70 backdrop-blur-md" : "border-transparent bg-transparent",
+      )}>
       <nav aria-label="Primary" className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-8">
         <Link href="/#top" className="flex items-center gap-2 whitespace-nowrap font-serif text-base tracking-tight sm:text-lg md:text-xl">
           <Crown className="hidden h-5 w-5 text-gold sm:block" aria-hidden />

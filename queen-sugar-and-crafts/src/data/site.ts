@@ -15,6 +15,34 @@ export const siteConfig = {
     videoSrc: undefined as string | undefined,
     embedUrl: undefined as string | undefined,
     posterAlt: "A white celebration cake decorated with gold leaf and gold and white spheres",
+    /** Photo slideshow used when there is no hero video. The first slide is the poster above. */
+    slides: [
+      {
+        image: "/images/cakes/gold-leaf-celebration.jpeg",
+        position: "50% 22%",
+        eyebrow: "Celebration cakes",
+        alt: "A white celebration cake decorated with gold leaf and gold and white spheres",
+      },
+      {
+        image: "/images/cakes/gold-fan-marble.jpeg",
+        position: "50% 30%",
+        eyebrow: "Wedding & anniversary cakes",
+        alt: "A tall cake with marbled blush fondant, gold edging and a gold fan topper",
+      },
+      {
+        image: "/images/cakes/together-forever.jpeg",
+        position: "50% 40%",
+        eyebrow: "Bespoke & handmade",
+        alt: "A smooth fondant cake with a ruffled base and a lettered board",
+      },
+    ],
+  },
+  menu: {
+    script: "flavors & sizes",
+    heading: "The Cake Menu",
+    intro: "Mix and match. Tell us what you love and we will build the cake around it.",
+    image: "/images/cakes/midnight-gold.jpeg",
+    alt: "A navy and black cake with gold splatter",
   },
   craft: {
     eyebrow: "Behind the scenes",

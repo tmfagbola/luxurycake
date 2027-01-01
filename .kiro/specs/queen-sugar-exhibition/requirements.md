@@ -209,3 +209,15 @@ Acceptance criteria:
 5. The footer SHALL show a copyright line, a statement that photographs, videos, designs and text may not be reused without written permission, and a link to the Privacy Notice.
 6. Navigation links SHALL work from `/privacy` (they point to `/#section`).
 7. The Privacy Notice is a template and SHALL be reviewed by the owner (and ideally a professional) before launch.
+
+### R16. Design Polish (Dolcino reference, round 2)
+
+Acceptance criteria:
+1. When there is no hero video, the hero SHALL be a cross-fading photo slideshow (3 photos) with a slow zoom, a per-slide eyebrow line, diamond dot controls and a pause button. It SHALL not auto-advance or zoom under reduced motion. A hero video, when configured, takes precedence.
+2. The navbar SHALL be transparent over the hero and become a dark glass bar after scrolling; on inner pages it SHALL always be solid.
+3. A vertical gold "Request Custom Order" tab SHALL sit on the right edge on desktop and hide while the order drawer is open.
+4. A "Cake Menu" section (nav: Menu) SHALL list sizes with servings (dotted leaders), sponges, fillings and finishes from `order-options.ts` over a dark photo, with a "Build Your Cake" button that opens the order drawer. It SHALL not show invented prices.
+5. The photo strip SHALL be a swipeable full-bleed carousel of up to 12 photos (one from each category in turn) with diamond arrow buttons and dot indicators; each photo links to its category in the exhibition.
+6. The photo band SHALL include a "Request Custom Order" button.
+7. Section headings SHALL reveal on scroll, honoring reduced motion.
+8. `next/image` SHALL use `preload` (Next 16) instead of the deprecated `priority`.

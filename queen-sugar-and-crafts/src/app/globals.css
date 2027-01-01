@@ -52,7 +52,19 @@ body {
   border-radius: 2px;
 }
 
+@keyframes kenburns {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.13); }
+}
+
+.animate-kenburns {
+  animation: kenburns 9s ease-out forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .animate-kenburns {
+    animation: none;
+  }
   html {
     scroll-behavior: auto;
   }
