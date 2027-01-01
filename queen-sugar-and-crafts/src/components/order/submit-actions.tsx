@@ -81,18 +81,21 @@ export function SubmitActions({
         </>
       ) : null}
 
-      {formspreeEndpoint ? (
-        <Button
-          variant={showWhatsApp ? "secondary" : "primary"}
-          size="lg"
-          className="w-full"
-          onClick={sendEmail}
-          disabled={pending}
-          aria-busy={pending}
-        >
-          {pending ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Mail className="h-5 w-5" aria-hidden />}
-          {pending ? "Sending…" : emailLabel}
-        </Button>
+      <Button
+        variant={showWhatsApp ? "secondary" : "primary"}
+        size="lg"
+        className="w-full"
+        onClick={sendEmail}
+        disabled={!formspreeEndpoint || pending}
+        aria-busy={pending}
+      >
+        {pending ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Mail className="h-5 w-5" aria-hidden />}
+        {pending ? "Sending…" : emailLabel}
+      </Button>
+      {!formspreeEndpoint ? (
+        <p className="text-xs text-foreground/70">
+          The email form is not set up yet.{showWhatsApp ? " Please use WhatsApp." : ""}
+        </p>
       ) : null}
 
       {error ? (

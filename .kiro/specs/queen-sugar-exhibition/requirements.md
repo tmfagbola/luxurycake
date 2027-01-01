@@ -225,6 +225,6 @@ Acceptance criteria:
 ### R17. Working Without Formspree
 
 Acceptance criteria:
-1. WHEN `NEXT_PUBLIC_FORMSPREE_ENDPOINT` is missing, invalid, or the `.env.example` placeholder, the "Submit via Email Form" button SHALL NOT be shown, and the order form SHALL offer WhatsApp only.
-2. In that case the Contact Us form SHALL send its message through WhatsApp ("Send via WhatsApp"), using the same consent checkbox.
+1. WHEN `NEXT_PUBLIC_FORMSPREE_ENDPOINT` is missing, invalid, or the `.env.example` placeholder, the email button SHALL stay visible but disabled, with a note that the email form is not set up yet, and WhatsApp SHALL remain fully usable.
+2. In that case the Contact Us form SHALL also offer "Send via WhatsApp" (same consent checkbox), next to the disabled email button.
 3. The Privacy Notice SHALL mention Formspree only when it is configured.
