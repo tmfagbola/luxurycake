@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Clock, MapPin } from "lucide-react";
+import { CheckCircle2, Clock, Mail, MapPin } from "lucide-react";
 import { SocialLinks } from "@/components/layout/social-links";
 import { ConsentCheckbox, PrivacyLink } from "@/components/order/consent-checkbox";
 import { SubmitActions, type PreparedSubmission } from "@/components/order/submit-actions";
@@ -83,6 +83,18 @@ export function ContactSection() {
                 className="text-accent-strong underline underline-offset-4"
               >
                 Map<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </span>
+          </p>
+          <p className="mt-3 flex gap-3 text-sm">
+            <Mail className="mt-0.5 h-4 w-4 flex-none text-gold" aria-hidden />
+            <span>
+              <span className="font-medium">Email: </span>
+              <a
+                href={`mailto:${siteConfig.legal.contactEmail}`}
+                className="text-accent-strong underline underline-offset-4"
+              >
+                {siteConfig.legal.contactEmail}
               </a>
             </span>
           </p>
