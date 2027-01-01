@@ -95,7 +95,7 @@ export const siteConfig = {
   legal: {
     /** Name of the person or company that runs the business (the "data controller"). */
     controllerName: "Queen Sugar and Crafts",
-    contactEmail: "info@your-domain.com",
+    contactEmail: "estherpmybest@gmail.com",
     postalAddress: "1 Artisan Way, Exeter, EX2 7UG",
     /**
      * How long inquiry emails are kept before you delete them, once the inquiry is dealt with.
