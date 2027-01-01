@@ -221,3 +221,10 @@ Acceptance criteria:
 6. The photo band SHALL include a "Request Custom Order" button.
 7. Section headings SHALL reveal on scroll, honoring reduced motion.
 8. `next/image` SHALL use `preload` (Next 16) instead of the deprecated `priority`.
+
+### R17. Working Without Formspree
+
+Acceptance criteria:
+1. WHEN `NEXT_PUBLIC_FORMSPREE_ENDPOINT` is missing, invalid, or the `.env.example` placeholder, the "Submit via Email Form" button SHALL NOT be shown, and the order form SHALL offer WhatsApp only.
+2. In that case the Contact Us form SHALL send its message through WhatsApp ("Send via WhatsApp"), using the same consent checkbox.
+3. The Privacy Notice SHALL mention Formspree only when it is configured.

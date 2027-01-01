@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/data/site";
+import { formspreeEndpoint } from "@/lib/env";
 
 export const metadata: Metadata = {
   title: "Privacy Notice",
@@ -86,11 +87,13 @@ export default function PrivacyPage() {
 
         <H>4. Who we share your information with</H>
         <ul>
-          <li>
-            <strong>Formspree</strong>, the service that delivers the email form to us. If you use &ldquo;Submit via
-            Email Form&rdquo; or the Contact Us form, your details pass through Formspree, which acts as our
-            processor.
-          </li>
+          {formspreeEndpoint ? (
+            <li>
+              <strong>Formspree</strong>, the service that delivers the email form to us. If you use &ldquo;Submit
+              via Email Form&rdquo; or the Contact Us form, your details pass through Formspree, which acts as our
+              processor.
+            </li>
+          ) : null}
           <li>
             <strong>WhatsApp (Meta)</strong>, if you choose &ldquo;Send via WhatsApp&rdquo;. The message opens in
             your WhatsApp and is sent by you. WhatsApp&rsquo;s own privacy policy applies to that conversation.
@@ -111,13 +114,14 @@ export default function PrivacyPage() {
         <H>6. How long we keep your information</H>
         <p>
           This website does not store your details in a database or build a customer list. When you send an
-          inquiry or message, it reaches us as an email (through Formspree) or as a WhatsApp message. We use it
-          only to deal with your inquiry or order, and we delete it from our email, our Formspree account and our
-          WhatsApp chats within {legal.retention} after we have finished dealing with it.
+          inquiry or message, it reaches us {formspreeEndpoint ? "as an email (through Formspree) or " : ""}as a
+          WhatsApp message. We use it only to deal with your inquiry or order, and we delete it from{" "}
+          {formspreeEndpoint ? "our email, our Formspree account and " : ""}our WhatsApp chats within{" "}
+          {legal.retention} after we have finished dealing with it.
         </p>
         <p>
           The exceptions are records we must keep by law, such as invoices and payment records for an order you
-          place, which we keep for the period the law requires. Copies held by Formspree or WhatsApp may remain
+          place, which we keep for the period the law requires. Copies held by {formspreeEndpoint ? "Formspree or " : ""}WhatsApp may remain
           for a short time under their own policies until deleted.
         </p>
 

@@ -10,6 +10,7 @@ import { Field } from "@/components/ui/field";
 import { Input, Select, Textarea } from "@/components/ui/input";
 import { CONTACT_TOPICS } from "@/data/order-options";
 import { siteConfig } from "@/data/site";
+import { formspreeEndpoint } from "@/lib/env";
 import { buildContactMessage, buildContactPayload } from "@/lib/order-message";
 import { contactSchema, type ContactMessage } from "@/lib/schemas";
 
@@ -123,7 +124,8 @@ export function ContactSection() {
               </ConsentCheckbox>
               <SubmitActions
                 prepare={prepare}
-                showWhatsApp={false}
+                // Without a Formspree form, the contact form sends its message by WhatsApp instead.
+                showWhatsApp={!formspreeEndpoint}
                 emailLabel="Send message"
                 successMessage="Thank you! Your message has been sent."
                 onEmailSent={() => {
